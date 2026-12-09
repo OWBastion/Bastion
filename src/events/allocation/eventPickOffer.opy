@@ -14,6 +14,9 @@
 #!define EVENT_GROUP_UNIQUE [EventId.PROPHET, EventId.SHARE_THE_PAIN]
 
 # 三张卡片在同一视线距离上横排，跟 pvz 选牌一致：横向 1.7 / 纵向 0.4 与 -0.15 的偏移量固定。
+# 面板与菜单互斥：菜单打开时整块面板隐藏（菜单的开启条件同时排斥有候选的玩家）
+#!define EVENT_PICK_PANEL_VISIBLE (len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0)
+
 #!define EVENT_PICK_CARD_POSITION(x, y) (localPlayer.getEyePosition() + 30 * ((x) * worldVector(Vector.LEFT, localPlayer, Transform.ROTATION) + (y) * directionFromAngles(localPlayer.getHorizontalFacingAngle(), localPlayer.getVerticalFacingAngle() - 90) + 3 * localPlayer.getFacingDirection()))
 #!define EVENT_PICK_CARD_KEY(i) (inputBindingString(Button.PRIMARY_FIRE) if (i) == 0 else inputBindingString(Button.SECONDARY_FIRE) if (i) == 1 else inputBindingString(Button.RELOAD))
 #!define EVENT_PICK_CARD_HELD(i) ((localPlayer.isHoldingButton(Button.PRIMARY_FIRE) if (i) == 0 else localPlayer.isHoldingButton(Button.SECONDARY_FIRE) if (i) == 1 else localPlayer.isHoldingButton(Button.RELOAD)) and localPlayer.isHoldingButton(Button.INTERACT))
@@ -92,12 +95,12 @@ rule "[VishkarEvent]: clear event offer on death":
 # 顶部标题与按键提示 + 视线上的三张卡片（名字一行、按键与描述一行）。
 # 只在有候选时显示；卡片颜色按当前按住的选项键高亮，与确认键一一对应。
 rule "[VishkarEvent]: event pick offer HUD":
-    hudSubheader(localPlayer if len(localPlayer.eventOffer) > 0 else null, STR_HUD_EVENT_PICK_TITLE.format(localPlayer.eventPickPending), HudPosition.TOP, 3, Color.YELLOW, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
-    hudText(localPlayer if len(localPlayer.eventOffer) > 0 else null, null, null, STR_HUD_EVENT_PICK_HINT.format(inputBindingString(Button.INTERACT), inputBindingString(Button.PRIMARY_FIRE), inputBindingString(Button.SECONDARY_FIRE), inputBindingString(Button.RELOAD)), HudPosition.TOP, 4, Color.WHITE, Color.WHITE, Color.WHITE, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
+    hudSubheader(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, STR_HUD_EVENT_PICK_TITLE.format(localPlayer.eventPickPending), HudPosition.TOP, 3, Color.YELLOW, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
+    hudText(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, null, null, STR_HUD_EVENT_PICK_HINT.format(inputBindingString(Button.INTERACT), inputBindingString(Button.PRIMARY_FIRE), inputBindingString(Button.SECONDARY_FIRE), inputBindingString(Button.RELOAD)), HudPosition.TOP, 4, Color.WHITE, Color.WHITE, Color.WHITE, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
 
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 else null, EVENT_PICK_CARD_NAME(0), EVENT_PICK_CARD_POSITION(-1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 else null, EVENT_PICK_CARD_DESC(0), EVENT_PICK_CARD_POSITION(-1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 else null, EVENT_PICK_CARD_NAME(1), EVENT_PICK_CARD_POSITION(0, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(1) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 else null, EVENT_PICK_CARD_DESC(1), EVENT_PICK_CARD_POSITION(0, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(1) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 else null, EVENT_PICK_CARD_NAME(2), EVENT_PICK_CARD_POSITION(1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 else null, EVENT_PICK_CARD_DESC(2), EVENT_PICK_CARD_POSITION(1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, EVENT_PICK_CARD_NAME(0), EVENT_PICK_CARD_POSITION(-1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, EVENT_PICK_CARD_DESC(0), EVENT_PICK_CARD_POSITION(-1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, EVENT_PICK_CARD_NAME(1), EVENT_PICK_CARD_POSITION(0, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(1) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, EVENT_PICK_CARD_DESC(1), EVENT_PICK_CARD_POSITION(0, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(1) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, EVENT_PICK_CARD_NAME(2), EVENT_PICK_CARD_POSITION(1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if EVENT_PICK_PANEL_VISIBLE else null, EVENT_PICK_CARD_DESC(2), EVENT_PICK_CARD_POSITION(1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
