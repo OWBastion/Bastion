@@ -7,8 +7,9 @@
 # Event: EventId.PROPHET (Unique)
 # 下线规范：若下线此事件，请在本文件内将相关 rule 标记为 @Disabled（并写明日期/原因），然后同步移除 eventCatalog 注册、EVENT_CATALOG_ORDER 顺序项与聚合 include。
 #
-# 观测者效应：被先知观测的玩家若尚无已承诺的下一个事件（eventNextIndex == -1），
-# 立即按当前旗标实掷一次使其坍缩——预览即实发，两者恒等；已承诺的绝不重掷。
+# 观测范围：下一个事件由玩家自选（events/allocation/eventPickOffer.opy），系统不再掷骰，
+# 因此这里只显示已承诺的结果 eventNextIndex（玩家确认后、事件开始前），未承诺时显示未知；
+# 不再为未承诺的玩家预掷一次——那会造成没有自选次数的事件。
 #
 # 显示机制：每名玩家一条头顶世界文本，在 eachPlayer 上下文中创建——
 # 揭示内容的拥有者是观测对象本人，per-player 绑定比槽位矩阵简单且
@@ -23,17 +24,6 @@
 #     该宏定义在本文件 include 之后，无法直接引用）；无称号循环色时给默认紫
 # 称号状态（playerTitleAndColor / playerTitles）与称号文本一律不读写，
 # 不影响称号本身及赌徒、资格判定等任何其他系统。
-
-rule "Collapse undecided next event under observation":
-    @Event eachPlayer
-    @Team 1
-    @Condition eventPlayer.hasSpawned()
-    @Condition PROFILE_EVENT_PLAYER_ELIGIBLE(eventPlayer)
-    @Condition len(prophetViewers.exclude(eventPlayer)) > 0
-    @Condition eventPlayer.eventNextIndex == -1
-    @Condition eventPlayer.eventAssigning == false
-
-    rerollNextEvent()
 
 rule "Attach prophet next-event text":
     @Event eachPlayer
