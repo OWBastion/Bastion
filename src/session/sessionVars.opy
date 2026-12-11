@@ -147,6 +147,10 @@ playervar thiefBuffStolen
 playervar eventMatchCounters
 playervar eventNextIndex
 playervar eventAssigning
+# 自选事件：待用选择次数 / 当前候选（EventId 数组，空 = 无候选）/ 确认瞬间暂存的候选下标
+playervar eventPickPending
+playervar eventOffer
+playervar eventPickIndex
 playervar eventEndTime
 playervar prophetTextId
 
