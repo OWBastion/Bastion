@@ -3,8 +3,9 @@
 #Only remove the following directive if the gamemode does not use tricks such as A+0, A*0, "am" == "**", etc which would otherwise be optimized out.
 #!optimizeStrict
 
-# 自选事件：每通过 EVT_PICK_HERO_INTERVAL 个新英雄获得一次选择（progressHero 累加 eventPickPending）。
-# 空闲且有待选次数时按统一候选池发 EVT_PICK_OFFER_COUNT 张候选，确认结果写入承诺槽 eventNextIndex，
+# 自选事件：空闲（无事件、无候选、无待选）满 EVT_PICK_COOLDOWN_MIN..MAX 秒后授予 1 次选择机会；
+# 已有候选未确认时不再计时，选择机会最多 1 次、不叠加。
+# 到期后按统一候选池发 EVT_PICK_OFFER_COUNT 张候选，确认结果写入承诺槽 eventNextIndex，
 # 由 assignPlayerEvent 消费——系统不再自行掷骰分配事件。
 # 候选沿用统一候选池（兼容池、权重、硬资格、Unique 唯一性、近期去重），不另设资格规则；
 # 强制类型契约把候选限定在声明类型内（见 buildEventOffer）。
@@ -16,6 +17,19 @@
 #!define EVENT_PICK_CARD_HELD(i) ((localPlayer.isHoldingButton(Button.PRIMARY_FIRE) if (i) == 0 else localPlayer.isHoldingButton(Button.SECONDARY_FIRE) if (i) == 1 else localPlayer.isHoldingButton(Button.RELOAD)) and localPlayer.isHoldingButton(Button.INTERACT))
 #!define EVENT_PICK_CARD_NAME(i) (("▶ 【{0}】 ◀".format(eventName[localPlayer.eventOffer[i]]) if EVENT_PICK_CARD_HELD(i) else "【{0}】".format(eventName[localPlayer.eventOffer[i]])) if len(localPlayer.eventOffer) > (i) else "")
 #!define EVENT_PICK_CARD_DESC(i) ("{0} · {1}".format(EVENT_PICK_CARD_KEY(i), eventDesc[localPlayer.eventOffer[i]]) if len(localPlayer.eventOffer) > (i) else "")
+
+
+rule "[VishkarEvent]: schedule event pick":
+    @Event eachPlayer
+    @Team 1
+    @Condition getNumberOfPlayers(Team.2) == len(bastionPosition)
+    @Condition all([vishkarEventActivated, eventPlayer.hasSpawned(), eventPlayer.eventId == -1, eventPlayer.eventNextIndex == -1, eventPlayer.eventPickPending == 0, len(eventPlayer.eventOffer) == 0]) == true
+    @Condition eventPlayer.eventCompatibleBasePool != null
+    @Condition PROFILE_EVENT_PLAYER_ELIGIBLE(eventPlayer)
+
+    # 空闲即开始计时（开局或事件结束后）；期间出现事件或候选即中止，下一次空闲重新计时。
+    wait(random.uniform(EVT_PICK_COOLDOWN_MIN, EVT_PICK_COOLDOWN_MAX), Wait.ABORT_WHEN_FALSE)
+    eventPlayer.eventPickPending = 1
 
 
 rule "[VishkarEvent]: build event offer":
