@@ -337,8 +337,12 @@
 #!define STR_HUD_EVENT_TITLE "{0} {1}（{2}）"
 
 # 自选事件 (HUD Text)
-# 标题 {0}=待选次数；提示 {0}=确认键, {1}{2}{3}=三个选项键
-#!define STR_HUD_EVENT_PICK_TITLE "选择下一个事件（待选 {0}）"
+# 分类标签
+#!define STR_HUD_EVENT_PICK_CAT_BUFF "增益"
+#!define STR_HUD_EVENT_PICK_CAT_DEBUFF "减益"
+#!define STR_HUD_EVENT_PICK_CAT_MECH "机制"
+# 标题 {0}=本次掷出的分类, {1}=待选次数；提示 {0}=确认键, {1}{2}{3}=三个选项键
+#!define STR_HUD_EVENT_PICK_TITLE "选择下一个事件 · {0}（待选 {1}）"
 #!define STR_HUD_EVENT_PICK_HINT "按住 {0}，再按 {1} / {2} / {3} 选择"
 
 # 玩家属性面板

@@ -21,13 +21,10 @@ def buildCandidatePool():
 
     eventPlayer.eventTempIndex = eventPlayer.eventCompatibleBasePool.filter(lambda candidateIndex: eventCatalogWeight[candidateIndex] > 0)
     wait(getAverageServerLoad() * 0.00032)
-    # 窃贼只改写自然分配的增益机会；强制类型契约不经过候选池（见 drawForcedEvent）
-    if eventPlayer.thiefBuffStolen == true:
-        eventPlayer.eventTempIndex = eventPlayer.eventTempIndex.filter(lambda candidateIndex: eventCatalogType[candidateIndex] != EventType.BUFF)
     filterEventHardEligible()
 
-    # 有难同当同一时间全队至多一名持有者：他人已生效或已预取锁定（eventCandidateIndex）的都算占位；多人同持会让旁观者承伤叠加超过单个承伤者
-    if len(getPlayers(Team.1).filter(lambda other: other != eventPlayer and (other.eventId == EventId.SHARE_THE_PAIN or other.eventCandidateIndex == EventId.SHARE_THE_PAIN))) > 0:
+    # 有难同当同一时间全队至多一名持有者：他人已生效、已承诺（eventNextIndex）或正预取锁定（eventCandidateIndex）的都算占位；多人同持会让旁观者承伤叠加超过单个承伤者
+    if len(getPlayers(Team.1).filter(lambda other: other != eventPlayer and (other.eventId == EventId.SHARE_THE_PAIN or other.eventNextIndex == EventId.SHARE_THE_PAIN or other.eventCandidateIndex == EventId.SHARE_THE_PAIN))) > 0:
         eventPlayer.eventTempIndex.remove(EventId.SHARE_THE_PAIN)
     # Unique 事件：先知同一时间最多一名。他人已生效、已承诺（eventNextIndex）或正预取锁定（eventCandidateIndex）的都算占位
     if len(getPlayers(Team.1).filter(lambda other: other != eventPlayer and (other.eventId == EventId.PROPHET or other.eventNextIndex == EventId.PROPHET or other.eventCandidateIndex == EventId.PROPHET))) > 0:

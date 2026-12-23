@@ -315,18 +315,6 @@ rule "initialize event array":
     # ================================================
     # Pack 4: Mechanics
     # ================================================
-    eventName[EventId.CHEAT_CARD_COUNTING] = STR_EVT_MECH_7_TITLE
-    eventDesc[EventId.CHEAT_CARD_COUNTING] = STR_EVT_MECH_7_DESC.format(Button.RELOAD, EVT_MECH_7_HEART_STEEL_COST, EVT_MECH_7_HEART_STEEL_COST * EVT_8_HP_PERCENT_PER_STACK)
-    eventDuration[EventId.CHEAT_CARD_COUNTING] = EVT_MECH_7_DURATION
-    eventCatalogWeight[EventId.CHEAT_CARD_COUNTING] = EVT_MECH_7_WEIGHT
-    eventCatalogType[EventId.CHEAT_CARD_COUNTING] = EventType.MECH
-
-    eventName[EventId.GAMBLER_SHORT_INVESTMENT] = STR_EVT_MECH_8_TITLE
-    eventDesc[EventId.GAMBLER_SHORT_INVESTMENT] = STR_EVT_MECH_8_DESC.format(Button.RELOAD, EVT_MECH_8_CONTRACT_EVENTS, EVT_MECH_8_WIN_CHANCE, EVT_MECH_8_REWARD_STACKS)
-    eventDuration[EventId.GAMBLER_SHORT_INVESTMENT] = EVT_MECH_8_DURATION
-    eventCatalogWeight[EventId.GAMBLER_SHORT_INVESTMENT] = EVT_MECH_8_WEIGHT
-    eventCatalogType[EventId.GAMBLER_SHORT_INVESTMENT] = EventType.MECH
-
     eventName[EventId.CHEAT_SKIP_HERO] = STR_EVT_MECH_10_TITLE
     eventDesc[EventId.CHEAT_SKIP_HERO] = STR_EVT_MECH_10_DESC.format(Button.RELOAD)
     eventDuration[EventId.CHEAT_SKIP_HERO] = EVT_MECH_10_DURATION
@@ -338,12 +326,6 @@ rule "initialize event array":
     eventDuration[EventId.NESTING_DOLL] = EVT_MECH_11_DURATION
     eventCatalogWeight[EventId.NESTING_DOLL] = EVT_MECH_11_WEIGHT
     eventCatalogType[EventId.NESTING_DOLL] = EventType.MECH
-
-    eventName[EventId.GAMBLER_LONG_INVESTMENT] = STR_EVT_MECH_12_TITLE
-    eventDesc[EventId.GAMBLER_LONG_INVESTMENT] = STR_EVT_MECH_12_DESC.format(Button.RELOAD, EVT_MECH_12_CONTRACT_EVENTS, EVT_MECH_12_WIN_CHANCE, EVT_MECH_12_REWARD_STACKS)
-    eventDuration[EventId.GAMBLER_LONG_INVESTMENT] = EVT_MECH_12_DURATION
-    eventCatalogWeight[EventId.GAMBLER_LONG_INVESTMENT] = EVT_MECH_12_WEIGHT
-    eventCatalogType[EventId.GAMBLER_LONG_INVESTMENT] = EventType.MECH
 
     eventName[EventId.VALKYRIE_DESCENT] = STR_EVT_MECH_13_TITLE
     eventDesc[EventId.VALKYRIE_DESCENT] = STR_EVT_MECH_13_DESC.format(EVT_MECH_13_SIZE_HEALTH * 100, percent(EVT_MECH_13_HEAL_SMOOTHING))
@@ -363,23 +345,11 @@ rule "initialize event array":
     eventCatalogWeight[EventId.VAMPIRE] = EVT_MECH_18_WEIGHT
     eventCatalogType[EventId.VAMPIRE] = EventType.MECH
 
-    eventName[EventId.THIEF] = STR_EVT_MECH_19_TITLE
-    eventDesc[EventId.THIEF] = STR_EVT_MECH_19_DESC.format(Button.RELOAD)
-    eventDuration[EventId.THIEF] = EVT_MECH_19_DURATION
-    eventCatalogWeight[EventId.THIEF] = EVT_MECH_19_WEIGHT
-    eventCatalogType[EventId.THIEF] = EventType.MECH
-
     eventName[EventId.GAMBLER_HELPFUL_SOUL] = STR_EVT_MECH_20_TITLE
     eventDesc[EventId.GAMBLER_HELPFUL_SOUL] = STR_EVT_MECH_20_DESC.format(Button.RELOAD, EVT_MECH_20_WIN_RATE, percent(EVT_MECH_20_HEAL_MAXHP_FACTOR), 100 - EVT_MECH_20_WIN_RATE, EVT_MECH_20_HOT_DURATION, percent(EVT_MECH_20_HOT_MAXHP_FACTOR))
     eventDuration[EventId.GAMBLER_HELPFUL_SOUL] = EVT_MECH_20_DURATION
     eventCatalogWeight[EventId.GAMBLER_HELPFUL_SOUL] = EVT_MECH_20_WEIGHT
     eventCatalogType[EventId.GAMBLER_HELPFUL_SOUL] = EventType.MECH
-
-    eventName[EventId.CHEAT_BACKROOM_DEAL] = STR_EVT_MECH_22_TITLE
-    eventDesc[EventId.CHEAT_BACKROOM_DEAL] = STR_EVT_MECH_22_DESC.format(Button.RELOAD, EVT_MECH_22_HEART_STEEL_COST, EVT_MECH_22_HEART_STEEL_COST * EVT_8_HP_PERCENT_PER_STACK)
-    eventDuration[EventId.CHEAT_BACKROOM_DEAL] = EVT_MECH_22_DURATION
-    eventCatalogWeight[EventId.CHEAT_BACKROOM_DEAL] = EVT_MECH_22_WEIGHT
-    eventCatalogType[EventId.CHEAT_BACKROOM_DEAL] = EventType.MECH
 
     eventName[EventId.MIRROR_INVERSION] = STR_EVT_MECH_23_TITLE
     eventDesc[EventId.MIRROR_INVERSION] = STR_EVT_MECH_23_DESC.format(Button.RELOAD)

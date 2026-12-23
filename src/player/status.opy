@@ -16,6 +16,7 @@ def resetPlayerProgressState():
 
     eventPlayer.heroNumber = 0
     eventPlayer.eventPickPending = 0
+    eventPlayer.eventPickCategory = -1
     eventPlayer.progressionDeathCount = 0
     eventPlayer.skipCount = 0
     eventPlayer.runDeathCount = 0
@@ -35,13 +36,9 @@ def resetPlayerProgressState():
     eventPlayer.heart_steel = DEFAULT_HEART_STEEL_DATA.slice(0, HeartSteelData.COUNT)
     # dlcTimeChallenge: [0:我大受震撼首次观测已结算, 1:祸不单行延迟伤害数, 2:To Be NO.1 单次赢得达标, 3:赌神以 21 点获胜次数]
     eventPlayer.dlcTimeChallenge = [0, 0, 0, 0]
-    eventPlayer.eventForceType = -1
-    eventPlayer.eventForceCount = 0
-    eventPlayer.eventForceSourceId = -1
     eventPlayer.playerOnceEventState = DEFAULT_PLAYER_ONCE_EVENT_STATE.slice(0, PLAYER_ONCE_EVENT_SLOT_COUNT)
     PROFILE_RESET_ACHIEVEMENT_STATE()
     PROFILE_RESET_ACHIEVEMENT_LIST()
-    eventPlayer.thiefBuffStolen = false
     wait(getAverageServerLoad() * 0.00032)
     setPlayerHP()
     updatePlayerStats()

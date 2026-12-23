@@ -5,13 +5,12 @@
 
 subroutine setPlayerEvent
 subroutine commitPlayerEventCategory
-subroutine rerollNextEvent
 
-# 承诺槽模型：eventNextIndex 记录“已确定的下一个事件”，由先知观测坍缩或
-# 待掷旗标变更路径（窃贼/赌徒等 rerollNextEvent 调用点）按需写入，不做常态预取；
-# 下一次 setPlayerEvent 直接消费该承诺——预览与实发恒等。无承诺时正常走候选池掷骰。
-# 资格门槛只在掷骰当时判定；承诺一旦作出，即使门槛随后失效（如心之钢层数
-# 被花掉）也不再重验——以这种可接受的滞后换取“权威真实 next event”。
+# 承诺槽模型：eventNextIndex 记录“已确定的下一个事件”，由玩家自选确认
+# （events/allocation/eventPickOffer.opy）或循环往复等路径写入；下一次
+# setPlayerEvent 直接消费该承诺——预览与实发恒等。无承诺时（如编辑器自动事件）
+# 仍走统一候选池掷骰。资格门槛只在掷骰当时判定；承诺一旦作出，即使门槛随后失效
+# 也不再重验——以这种可接受的滞后换取“权威真实 next event”。
 # eventNextIndex 必须跨 clearPlayerEvent 存活到下一次分配，因此不能在那里清零；
 # 生命周期终点 = 消费、玩家重置、离开/重进。
 
@@ -34,14 +33,10 @@ def commitPlayerEventCategory():
 def setPlayerEvent():
     @Name "[VishkarEvent]: set player event"
 
-    # 强制类型契约优先于候选池：付费/契约声明的下一个事件类型在自身 ID 区间内直接
-    # 抽样（drawForcedEvent），窃贼窃取等普通候选修饰不生效。强制类型暂无可满足
-    # 候选时回落统一池，旗标保留待后续兑现。eventCandidateIndex 用 -1 表示无候选，
-    # 因为 0 是合法事件 ID 且 Workshop 中 0==null。
-    # 已承诺的下一个事件（eventNextIndex，先知观测坍缩/旗标变更重取产生）优先于
-    # 一切掷骰路径——预览与实发恒等；承诺在作出时已带全部旗标与门控。
+    # 已承诺的下一个事件（eventNextIndex，玩家自选确认/循环往复写入）优先于
+    # 一切掷骰路径——预览与实发恒等；承诺在作出时已带全部门控。
     # eventAssigning 覆盖“分配开始 → 历史追加”：期间 eventLastId 尚未含本次事件，
-    # 且 eventCandidateIndex / eventTempIndex 被本流程占用，先知坍缩不得并发重掷。
+    # 且 eventCandidateIndex / eventTempIndex 被本流程占用，其他生成流程不得并发改写。
     eventPlayer.eventAssigning = true
     eventPlayer.eventCandidateIndex = -1
     if eventPlayer.eventNextIndex != -1:
@@ -49,19 +44,13 @@ def setPlayerEvent():
         eventPlayer.eventNextIndex = -1
         eventPlayer.eventIsSelected = true
         # Unique 兜底：承诺先知在先，他人在此期间先一步成为先知。
-        # 唯一性优先于承诺——作废承诺，改走正常契约/候选池路径（Unique 门控已剔除先知）。
+        # 唯一性优先于承诺——作废承诺，改走候选池路径（Unique 门控已剔除先知）。
         if eventPlayer.eventCandidateIndex == EventId.PROPHET and len(getPlayers(Team.1).filter(lambda other: other != eventPlayer and other.eventId == EventId.PROPHET)) > 0:
             eventPlayer.eventCandidateIndex = -1
-    if eventPlayer.eventCandidateIndex == -1 and eventPlayer.eventForceType != -1:
-        drawForcedEvent()
-        wait(getAverageServerLoad() * 0.00032)
     if eventPlayer.eventCandidateIndex == -1:
         buildCandidatePool()
         wait(getAverageServerLoad() * 0.00032)
         rejecSampling()
-        # 窃贼标记只在其实际过滤了候选池的分配上消耗；强制非增益分配不消耗挂起状态
-        if eventPlayer.thiefBuffStolen == true:
-            eventPlayer.thiefBuffStolen = false
     eventPlayer.eventCategoryCommitted = false
     eventPlayer.eventType = eventCatalogType[eventPlayer.eventCandidateIndex]
     eventPlayer.eventId = eventPlayer.eventCandidateIndex
@@ -73,13 +62,6 @@ def setPlayerEvent():
     wait(getAverageServerLoad() * 0.00032)
     if eventPlayer.eventLastId == null:
         eventPlayer.eventLastId = []
-    # 强制契约按实际兑现消费：分配未落在声明类型上（区间暂不可得而回落）不扣次数
-    if eventPlayer.eventForceType != -1 and eventPlayer.eventType == eventPlayer.eventForceType:
-        if eventPlayer.eventForceCount > 0:
-            eventPlayer.eventForceCount--
-        else:
-            eventPlayer.eventForceType = -1
-            eventPlayer.eventForceSourceId = -1
     eventPlayer.eventLastId.append(eventPlayer.eventCandidateIndex)
     if len(eventPlayer.eventLastId) > EVT_RECENT_EVENT_DEDUP_COUNT:
         eventPlayer.eventLastId = eventPlayer.eventLastId.slice(len(eventPlayer.eventLastId) - EVT_RECENT_EVENT_DEDUP_COUNT)
@@ -106,21 +88,3 @@ def setPlayerEvent():
                 eventDesc[eventPlayer.eventId]
             )
         )
-
-
-def rerollNextEvent():
-    @Name "[VishkarEvent]: reroll committed next event"
-
-    # 供先知观测坍缩及事件效果在改写 eventForceType / thiefBuffStolen 等待掷旗标后调用：
-    # 已承诺的 eventNextIndex 立刻按最新旗标重取，保证预览与实发一致。
-    # 旗标变更路径的调用约定：仅当 eventNextIndex != -1 时才调用（无承诺不浪费掷骰）。
-    # 掷骰顺序与 setPlayerEvent 一致：强制类型契约优先，无契约或契约暂不可兑现时回落候选池。
-    eventPlayer.eventCandidateIndex = -1
-    if eventPlayer.eventForceType != -1:
-        drawForcedEvent()
-        wait(getAverageServerLoad() * 0.00032)
-    if eventPlayer.eventCandidateIndex == -1:
-        buildCandidatePool()
-        wait(getAverageServerLoad() * 0.00032)
-        rejecSampling()
-    eventPlayer.eventNextIndex = eventPlayer.eventCandidateIndex

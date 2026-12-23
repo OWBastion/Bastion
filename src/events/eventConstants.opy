@@ -15,6 +15,10 @@
 #!define EVT_PICK_HERO_INTERVAL 2
 #!define EVT_PICK_OFFER_COUNT 3
 #!define EVT_PICK_CONFIRM_HOLD_TIME 0.5
+# 自选事件：先按分类抽取，再在该分类内发牌；分类抽取权重（仅有三类）
+#!define EVT_PICK_CATEGORY_WEIGHT_BUFF 40
+#!define EVT_PICK_CATEGORY_WEIGHT_DEBUFF 25
+#!define EVT_PICK_CATEGORY_WEIGHT_MECH 35
 
 enum EventType:
     BUFF = 0
@@ -798,9 +802,6 @@ enum GravityAnomalyRoll:
 # 胜利奖励：心之钢层数
 #!define EVT_MECH_8_REWARD_STACKS 32
 
-# 强制减益契约剩余抵扣次数：每次兑现强制类型分配扣 1，扣完清除旗标
-#!define EVT_MECH_8_FORCE_COUNT 2
-
 # 提示文本：合约生效的“未来 N 个事件”
 #!define EVT_MECH_8_CONTRACT_EVENTS 3
 
@@ -841,9 +842,6 @@ enum GravityAnomalyRoll:
 
 # 胜利奖励：心之钢层数
 #!define EVT_MECH_12_REWARD_STACKS 10
-
-# 强制减益契约剩余抵扣次数：每次兑现强制类型分配扣 1，扣完清除旗标
-#!define EVT_MECH_12_FORCE_COUNT 4
 
 # 提示文本：合约生效的“未来 N 个事件”
 #!define EVT_MECH_12_CONTRACT_EVENTS 5

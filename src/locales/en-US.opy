@@ -329,8 +329,12 @@
 #!define STR_HUD_EVENT_TITLE "{0} {1} ({2})"
 
 # Event pick (HUD Text)
-# Title {0}=pending picks; hint {0}=confirm key, {1}{2}{3}=option keys
-#!define STR_HUD_EVENT_PICK_TITLE "Choose your next event ({0} pending)"
+# Category labels
+#!define STR_HUD_EVENT_PICK_CAT_BUFF "Buff"
+#!define STR_HUD_EVENT_PICK_CAT_DEBUFF "Debuff"
+#!define STR_HUD_EVENT_PICK_CAT_MECH "Mech"
+# Title {0}=rolled category, {1}=pending picks; hint {0}=confirm key, {1}{2}{3}=option keys
+#!define STR_HUD_EVENT_PICK_TITLE "Choose your next event · {0} ({1} pending)"
 #!define STR_HUD_EVENT_PICK_HINT "Hold {0}, then press {1} / {2} / {3} to choose"
 
 # Attribute panel

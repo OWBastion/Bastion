@@ -9,8 +9,8 @@ rule "Toggle menu":
     @Event eachPlayer
     @Condition eventPlayer.isHoldingButton(Button.INTERACT)
     @Condition eventPlayer.isHoldingButton(Button.MELEE)
-    # 自选事件面板与菜单互斥：有候选时不开菜单；菜单已开时仍可关闭
-    @Condition eventPlayer.menu != 0 or len(eventPlayer.eventOffer) == 0
+    # 自选事件面板与菜单互斥：有候选或正在发牌时不开菜单；菜单已开时仍可关闭
+    @Condition eventPlayer.menu != 0 or (len(eventPlayer.eventOffer) == 0 and eventPlayer.eventPickCategory == -1 and eventPlayer.eventAssigning != true)
 
     if eventPlayer.isHoldingButton(Button.INTERACT) and eventPlayer.isHoldingButton(Button.CROUCH):
         return
