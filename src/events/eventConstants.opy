@@ -19,6 +19,18 @@
 #!define EVT_PICK_CATEGORY_WEIGHT_BUFF 40
 #!define EVT_PICK_CATEGORY_WEIGHT_DEBUFF 25
 #!define EVT_PICK_CATEGORY_WEIGHT_MECH 35
+# 自选事件：在已掷出的普通分类候选之外，独立出现一张混沌牌的概率（%，每次发牌至多一张）
+#!define EVT_PICK_CHAOS_CHANCE 15
+
+# 混沌牌：自选事件叠加牌，不进入普通自选候选（平台分类均为机制）
+#!define EVT_CHAOS_CARD_EVENTS [EventId.CHAOS_COMMON, EventId.CHAOS_RARE, EventId.CHAOS_LEGENDARY, EventId.PANDORA_BOX]
+# 混沌网关牌：消耗后单层兑现为一个真实结果事件，自身永不成 eventId
+#!define EVT_CHAOS_GATEWAY_EVENTS [EventId.CHAOS_COMMON, EventId.CHAOS_RARE, EventId.CHAOS_LEGENDARY]
+# 团队恶作剧 5 件套：保留注册，仅可经混沌结果池抽出，不进入普通自选候选
+#!define EVT_CHAOS_ONLY_EVENTS [EventId.VAMPIRE, EventId.POWERLESS_SPOUSE, EventId.SHARE_THE_PAIN, EventId.STATIC_FIELD, EventId.GAMBLER_HELPFUL_SOUL]
+# 混沌结果池稀有度分档（平台权重口径）：<=0.4 SSR；>0.4 且 <=0.8 SR；>0.8 普通（R+N）
+#!define EVT_CHAOS_RARITY_SSR_MAX 0.4
+#!define EVT_CHAOS_RARITY_SR_MAX 0.8
 
 enum EventType:
     BUFF = 0
@@ -67,6 +79,12 @@ enum HeartSteelData:
 #!define EVT_BUFF_0_DURATION 5
 # Weight（权重）
 #!define EVT_BUFF_0_WEIGHT 1.4
+# 奥利维娅的礼物：触发概率（%）；命中后随机获得一项小奖励（属性叠属性公共上限与消息见 permanentAttributes.opy）
+#!define EVT_OLIVIA_GIFT_CHANCE 50
+#!define EVT_OLIVIA_GIFT_HEART_STEEL 2
+#!define EVT_OLIVIA_GIFT_SPEED 2
+#!define EVT_OLIVIA_GIFT_HEAL 4
+#!define EVT_OLIVIA_GIFT_DR 1
 
 # --- ID 1: 疾风祝福 ---
 # Duration（秒）
@@ -947,7 +965,7 @@ enum MirrorInversionStat:
 #!define EVT_MECH_24_PLAYER_STACKS_MIN 4
 #!define EVT_MECH_24_CHALLENGE_JACKPOT 800
 
-# --- ID 25 (Mech): 先知 ---
+# --- ID 25 (Mech): 先知（2026-12-24 已退役：退出活跃目录，保留常量与 EventId 值作下线记录） ---
 # Duration（秒）
 #!define EVT_MECH_25_DURATION 120
 # Weight（权重）
@@ -979,49 +997,64 @@ enum MirrorInversionStat:
 #!define EVT_MECH_28_GIANT_VOICE_PITCH 0.5
 #!define EVT_MECH_28_MINI_VOICE_PITCH 1.9
 
-# --- ID 26 (Mech/Cheat): 作弊：循环往复 ---
+# --- ID 26 (Mech/Cheat): 作弊：循环往复（2026-12-24 已退役：退出活跃目录，保留常量与 EventId 值作下线记录） ---
 # Duration（秒）
 #!define EVT_MECH_26_DURATION 15
 # Weight（权重）
 #!define EVT_MECH_26_WEIGHT 0.6
-# 心之钢消耗（层）
-#!define EVT_MECH_26_STEEL_COST 6
-# 可循环事件白名单（增益 + 机制）：准入标准与逐项排除理由见 src/events/effects/mech/cycleReplay.opy 头部。
-#!define EVT_MECH_26_REPLAYABLE_EVENTS [ \
-    EventId.GALE_BLESSING, \
-    EventId.IRON_BULWARK, \
-    EventId.LIFE_SPRING, \
-    EventId.BLACK_FANS_ASSAULT, \
-    EventId.SPEED_STACK, \
-    EventId.FLESH_REGEN, \
-    EventId.HEART_OF_STEEL, \
-    EventId.DEATH_DELAY, \
-    EventId.KONAMI_CODE, \
-    EventId.REGROUP_CALL, \
-    EventId.WILL_TO_WIN, \
-    EventId.HEART_OF_STEEL_PRO, \
-    EventId.ULT_MOMENTUM, \
-    EventId.PHASE_SURGE, \
-    EventId.BODYGUARD, \
-    EventId.F5_REFRESH, \
-    EventId.HEALING_TOWER_PROMAX, \
-    EventId.MAGIC_MASTER, \
-    EventId.DIVINE_REINFORCEMENT, \
-    EventId.FATE_PRELUDE, \
-    EventId.FATE_VARIATION, \
-    EventId.FATE_CONCERTO, \
-    EventId.EXTREME_CHALLENGE, \
-    EventId.STEALTH_CROUCH, \
-    EventId.BRAKE_FAILURE, \
-    EventId.JUMP_THRUST, \
-    EventId.VAMPIRE, \
-    EventId.TRINITY_SSR, \
-    EventId.MIRROR_INVERSION, \
-    EventId.GAMBLER, \
-    EventId.GAMBLER_SPEED_CHALLENGE, \
-    EventId.GAMBLER_ALL_IN_ART_5, \
-    EventId.GAMBLER_WINNER_TAKE_ALL, \
-    EventId.GAMBLER_HELPFUL_SOUL \
-]
+
+# --- ID 30 (Mech/Chaos): 混沌：普通 ---
+#!define EVT_MECH_30_DURATION 15
+#!define EVT_MECH_30_WEIGHT 1
+
+# --- ID 31 (Mech/Chaos): 混沌：质变 ---
+#!define EVT_MECH_31_DURATION 15
+#!define EVT_MECH_31_WEIGHT 0.8
+
+# --- ID 32 (Mech/Chaos): 混沌：金色传说 ---
+#!define EVT_MECH_32_DURATION 15
+#!define EVT_MECH_32_WEIGHT 0.6
+
+# --- ID 33 (Mech/Chaos): 潘多拉的魔盒 ---
+#!define EVT_MECH_33_DURATION 15
+#!define EVT_MECH_33_WEIGHT 0.8
+# 潘多拉的魔盒：永久属性点数换算（1 单位 = 10 层心之钢 = 8% 移速 = 20% 治疗强度 = 4% 减伤）
+#!define EVT_PANDORA_HEART_STEEL_PER_UNIT 10
+#!define EVT_PANDORA_SPEED_PER_UNIT 8
+#!define EVT_PANDORA_HEAL_PER_UNIT 20
+#!define EVT_PANDORA_DR_PER_UNIT 4
+# 总容量：心之钢 20 + 移速 3.75 + 治疗强度 3 + 减伤 5 = 31.75 单位
+#!define EVT_PANDORA_MAX_POINTS 31.75
+# 当前永久属性折算点数（负数计入净额；客户端/服务端同式）
+#!define PANDORA_ATTRIBUTE_POINTS(player) ((player).heart_steel[HeartSteelData.STACKS] / EVT_PANDORA_HEART_STEEL_PER_UNIT + (player).mod_speed_perma / EVT_PANDORA_SPEED_PER_UNIT + (player).mod_heal_perma / EVT_PANDORA_HEAL_PER_UNIT + negToPos((player).mod_dmg_perma) / EVT_PANDORA_DR_PER_UNIT)
+
+# -----------------------------------------------------------------------------
+# 永久属性叠属性（属性叠属性：增益 / 减益、奥利维娅的礼物、潘多拉的魔盒共用）
+# -----------------------------------------------------------------------------
+# 上下限（属性显示单位）：心之钢层数 / 移速% / 治疗强度% / 伤害减免%
+#!define EVT_ATTR_HEART_STEEL_CAP 200
+#!define EVT_ATTR_SPEED_MIN -40
+#!define EVT_ATTR_SPEED_MAX 30
+#!define EVT_ATTR_HEAL_MIN -50
+#!define EVT_ATTR_HEAL_MAX 60
+#!define EVT_ATTR_DR_MIN 0
+#!define EVT_ATTR_DR_MAX 20
+# 属性叠属性：增益/减益单步数值（心之钢层 / 移速% / 治疗强度% / 减伤%）
+#!define EVT_ATTR_HEART_STEEL_STEP 8
+#!define EVT_ATTR_SPEED_STEP 6
+#!define EVT_ATTR_HEAL_STEP 15
+#!define EVT_ATTR_DR_STEP 3
+
+# --- ID 41 (Buff): 属性叠属性：增益 ---
+# Duration（秒）
+#!define EVT_BUFF_41_DURATION 5
+# Weight（权重）
+#!define EVT_BUFF_41_WEIGHT 0.8
+
+# --- ID 27 (Debuff): 属性叠属性：减益 ---
+# Duration（秒）
+#!define EVT_DEBUFF_27_DURATION 5
+# Weight（权重）
+#!define EVT_DEBUFF_27_WEIGHT 0.8
 
 # -----------------------------------------------------------------------------

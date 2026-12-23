@@ -27,3 +27,4 @@
 #!include "debuff/adlersbrunnWraith.opy"
 #!include "debuff/staticField.opy"
 #!include "debuff/fateFugue.opy"
+#!include "debuff/attributeLoss.opy"

@@ -7,7 +7,9 @@
 # 空闲且有待选次数时先按 EVT_PICK_CATEGORY_WEIGHT_* 权重掷出分类，再在该分类内从统一候选池发
 # EVT_PICK_OFFER_COUNT 张候选；确认结果写入承诺槽 eventNextIndex，由 assignPlayerEvent 消费。
 # 候选沿用统一候选池（兼容池、权重、硬资格、Unique 唯一性、近期去重），不另设资格规则；
-# 分类只过滤候选范围，循环往复不进入自选候选。
+# 分类只过滤候选范围，普通候选排除混沌牌与仅混沌可抽的团队恶作剧事件。
+# 混沌叠加：分类掷出后独立掷 EVT_PICK_CHAOS_CHANCE，命中时改为 2 张同分类普通候选 + 1 张混沌牌
+# （eventOfferChaos，至多一张）；未命中维持 3 张同分类候选。混沌牌本身仍是候选数组里的一项，确认路径不变。
 # 交互与 HUD 参照 PvZ 费斯卡科技选牌：候选卡片放在视线上，按住互动键再按选项键确认。
 
 # 三张卡片在同一视线距离上横排，跟 pvz 选牌一致：横向 1.7 / 纵向 0.4 与 -0.15 的偏移量固定。
@@ -36,8 +38,6 @@ rule "[VishkarEvent]: build event offer":
     buildCandidatePool()
     if EVENT_PICK_BUILD_INVALID:
         goto lbl_pick_build_abort
-    # 循环往复只能由事件内触发写入承诺槽，不作为自选候选发放。
-    eventPlayer.eventTempIndex.remove(EventId.CYCLE_REPLAY)
     # 统计分类候选数：[BUFF, DEBUFF, MECH]（与 EventType 枚举值同下标）。
     eventPlayer.eventCandidateIndex = [
         len(eventPlayer.eventTempIndex.filter(lambda candidateIndex: eventCatalogType[candidateIndex] == EventType.BUFF)),
@@ -74,7 +74,10 @@ rule "[VishkarEvent]: build event offer":
             eventPlayer.eventPickCategory = EventType.MECH
     # 候选限定在掷出的分类内；剩余的加权拒绝采样只在该分类的候选里取，保证互不重复。
     eventPlayer.eventTempIndex = eventPlayer.eventTempIndex.filter(lambda candidateIndex: eventCatalogType[candidateIndex] == eventPlayer.eventPickCategory)
-    while len(eventPlayer.eventOffer) < EVT_PICK_OFFER_COUNT and len(eventPlayer.eventTempIndex) > 0:
+    # 混沌叠加：独立掷一次是否出现混沌牌；出现时少发 1 张普通候选，最后追加混沌牌（放在第 3 张，RELOAD 键）。
+    rollChaosOffer()
+    eventPlayer.eventPickIndex = EVT_PICK_OFFER_COUNT - 1 if eventPlayer.eventOfferChaos != -1 else EVT_PICK_OFFER_COUNT
+    while len(eventPlayer.eventOffer) < eventPlayer.eventPickIndex and len(eventPlayer.eventTempIndex) > 0:
         wait(getAverageServerLoad() * 0.00032)
         # 重置会清空 tempIndex 并把 eventAssigning 置 false；此时不得再调用随机抽取
         if eventPlayer.eventAssigning != true or len(eventPlayer.eventTempIndex) == 0:
@@ -84,6 +87,8 @@ rule "[VishkarEvent]: build event offer":
             goto lbl_pick_build_abort
         eventPlayer.eventOffer.append(eventPlayer.eventCandidateIndex)
         eventPlayer.eventTempIndex.remove(eventPlayer.eventCandidateIndex)
+    if eventPlayer.eventOfferChaos != -1 and len(eventPlayer.eventOffer) == EVT_PICK_OFFER_COUNT - 1:
+        eventPlayer.eventOffer.append(eventPlayer.eventOfferChaos)
     eventPlayer.eventAssigning = false
     eventPlayer.eventCandidateIndex = -1
     eventPlayer.eventTempIndex = []
@@ -93,6 +98,7 @@ rule "[VishkarEvent]: build event offer":
     lbl_pick_build_abort:
     eventPlayer.eventOffer = []
     eventPlayer.eventPickCategory = -1
+    eventPlayer.eventOfferChaos = -1
     eventPlayer.eventAssigning = false
     eventPlayer.eventCandidateIndex = -1
     eventPlayer.eventTempIndex = []
@@ -117,16 +123,18 @@ rule "[VishkarEvent]: confirm event pick":
     if eventPlayer.eventPickIndex >= len(eventPlayer.eventOffer):
         return
     # 全队至多一名持有者的事件：生成时已排除被占用者，确认时必须按队友当前事件与已承诺事件再校验
-    if eventPlayer.eventOffer[eventPlayer.eventPickIndex] in [EventId.PROPHET, EventId.SHARE_THE_PAIN] and len(getPlayers(Team.1).filter(lambda other: other != eventPlayer and (other.eventId == eventPlayer.eventOffer[eventPlayer.eventPickIndex] or other.eventNextIndex == eventPlayer.eventOffer[eventPlayer.eventPickIndex]))) > 0:
+    if eventPlayer.eventOffer[eventPlayer.eventPickIndex] == EventId.SHARE_THE_PAIN and len(getPlayers(Team.1).filter(lambda other: other != eventPlayer and (other.eventId == eventPlayer.eventOffer[eventPlayer.eventPickIndex] or other.eventNextIndex == eventPlayer.eventOffer[eventPlayer.eventPickIndex]))) > 0:
         smallMessage(eventPlayer, STR_MSG_EVENT_PICK_TAKEN.format(iconString(Icon.WARNING)))
         # 被队友先选走：丢弃本套候选与已掷分类，由生成规则按最新占用重发，选择次数保留。
         eventPlayer.eventOffer = []
         eventPlayer.eventPickCategory = -1
+        eventPlayer.eventOfferChaos = -1
         waitUntil(not eventPlayer.isHoldingButton(Button.INTERACT) or not any([eventPlayer.isHoldingButton(Button.PRIMARY_FIRE), eventPlayer.isHoldingButton(Button.SECONDARY_FIRE), eventPlayer.isHoldingButton(Button.RELOAD)]), 10)
         return
     eventPlayer.eventNextIndex = eventPlayer.eventOffer[eventPlayer.eventPickIndex]
     eventPlayer.eventOffer = []
     eventPlayer.eventPickCategory = -1
+    eventPlayer.eventOfferChaos = -1
     eventPlayer.eventPickPending--
     # 必须真正松开按键才能确认下一次，防止长按跨多次发牌连续确认。
     waitUntil(not eventPlayer.isHoldingButton(Button.INTERACT) or not any([eventPlayer.isHoldingButton(Button.PRIMARY_FIRE), eventPlayer.isHoldingButton(Button.SECONDARY_FIRE), eventPlayer.isHoldingButton(Button.RELOAD)]), 10)
@@ -147,14 +155,15 @@ rule "[VishkarEvent]: guard weapon input during pick":
     eventPlayer.allowButton(Button.RELOAD)
 
 
-# 死亡后不留半套候选与已掷分类：选择次数保留，重生后按最新局面重发。
+# 死亡后不留半套候选、已掷分类与随附混沌牌：选择次数保留，重生后按最新局面重发。
 rule "[VishkarEvent]: clear event offer on death":
     @Event playerDied
     @Team 1
-    @Condition len(eventPlayer.eventOffer) > 0 or eventPlayer.eventPickCategory != -1
+    @Condition len(eventPlayer.eventOffer) > 0 or eventPlayer.eventPickCategory != -1 or eventPlayer.eventOfferChaos != -1
 
     eventPlayer.eventOffer = []
     eventPlayer.eventPickCategory = -1
+    eventPlayer.eventOfferChaos = -1
 
 
 # 顶部标题（含本次分类与待选次数）与按键提示 + 视线上的三张卡片（名字一行、按键与描述一行）。

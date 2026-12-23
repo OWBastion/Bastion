@@ -54,7 +54,6 @@ globalvar hashTagWeightVerifyState
 globalvar masteryRunCode
 globalvar runCodeWeightTotal
 globalvar eventCatalogWeightTotal
-globalvar prophetViewers
 
 #Player variables
 
@@ -145,9 +144,20 @@ playervar eventOffer
 playervar eventPickIndex
 playervar eventPickCategory
 playervar eventEndTime
-playervar prophetTextId
 
 playervar savedDataIndex
 
 # 通关结算卡显示截止时间（绝对时刻，null = 不显示）：通关置 now+20，玩家菜单"显示结算卡"重置为 now+20；持久 20s 窗口无法复用事件 scratch 槽
 playervar settlementCardEnd
+
+# 自选事件混沌叠加：本次发牌附带的混沌牌（-1 = 无）；与 eventOffer 同生命周期
+playervar eventOfferChaos
+# 永久属性公共层 scratch（属性叠属性/奥利维娅的礼物/潘多拉的魔盒/混沌抽牌共用；事件效果与发牌阶段不并发）
+playervar attributeIndex
+playervar attributeDelta
+playervar attributeApplied
+playervar attributeChoices
+playervar attributeAllocation
+playervar attributeBefore
+playervar attributeRemaining
+playervar attributeLoopCount

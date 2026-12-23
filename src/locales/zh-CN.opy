@@ -222,8 +222,6 @@
 #!define STR_EVT_MECH_24_DESC "长按{0}消耗{1}%心之钢层数，{2}%概率清空奖池并获得其中所有心之钢层数"
 #!define STR_EVT_MECH_25_TITLE "先知"
 #!define STR_EVT_MECH_25_DESC "可以看到其他玩家的下一个事件"
-#!define STR_EVT_MECH_25_NEXT "→ {0}"
-#!define STR_EVT_MECH_25_UNKNOWN "未知"
 #!define STR_EVT_MECH_28_TITLE "变形大师"
 #!define STR_EVT_MECH_28_DESC "长按{0}：主动选择形态\n巨大膨胀：获得 {2}% 额外生命值，{3}% 伤害减免\n迷你形态：最大生命值 -{5}%，{6}% 移动速度"
 
@@ -489,8 +487,6 @@
 #!define STR_EVT_MECH_27_DESC "基于已损失生命值百分比获得对应的伤害减免"
 #!define STR_EVT_MECH_26_TITLE "作弊：循环往复"
 #!define STR_EVT_MECH_26_DESC "长按{0}消耗{1}层心之钢（约{2}%最大生命值）\n下一个事件将为最近一次可循环的事件"
-#!define STR_EVT_MECH_26_TARGET "循环往复：{0}"
-#!define STR_EVT_MECH_26_NO_TARGET "没有可循环的事件"
 
 # ------------------------------------------------
 # 地图编辑器
@@ -551,3 +547,32 @@
 #!define STR_EVT_MECH_29_WIN "获胜"
 #!define STR_EVT_MECH_29_LOSE "失败"
 #!define STR_EVT_MECH_29_PUSH "平局"
+
+
+# ------------------------------------------------
+# 属性叠属性 & 混沌 (Pack 6)
+# ------------------------------------------------
+#!define STR_EVT_BUFF_41_TITLE "属性叠属性：增益"
+#!define STR_EVT_BUFF_41_DESC "随机永久获得一项属性：心之钢 +{0} 层 / 移速 +{1}% / 治疗强度 +{2}% / 减伤 +{3}%"
+#!define STR_EVT_DEBUFF_27_TITLE "属性叠属性：减益"
+#!define STR_EVT_DEBUFF_27_DESC "随机永久失去一项属性：心之钢 -{0} 层 / 移速 -{1}% / 治疗强度 -{2}% / 减伤 -{3}%"
+#!define STR_EVT_MECH_30_TITLE "混沌：普通"
+#!define STR_EVT_MECH_30_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个普通或稀有事件"
+#!define STR_EVT_MECH_31_TITLE "混沌：质变"
+#!define STR_EVT_MECH_31_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个稀有事件"
+#!define STR_EVT_MECH_32_TITLE "混沌：金色传说"
+#!define STR_EVT_MECH_32_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个传说事件"
+#!define STR_EVT_MECH_33_TITLE "潘多拉的魔盒"
+#!define STR_EVT_MECH_33_DESC "把当前的永久属性折算成属性点后随机重新分配（总量守恒，存在上限）"
+
+# 混沌牌揭晓 / 永久属性提示 / 潘多拉的魔盒
+#!define STR_MSG_CHAOS_REVEAL "  {0}  {1} 揭晓：{2}"
+#!define STR_MSG_ATTR_HEART_STEEL "  {0}  永久属性：心之钢 {1}{2} 层（当前 {3} 层）"
+#!define STR_MSG_ATTR_SPEED "  {0}  永久属性：移动速度 {1}{2}%（当前 {3}%）"
+#!define STR_MSG_ATTR_HEAL "  {0}  永久属性：治疗强度 {1}{2}%（当前 {3}%）"
+#!define STR_MSG_ATTR_DR "  {0}  永久属性：伤害减免 {1}{2}%（当前 {3}%）"
+#!define STR_MSG_ATTR_NONE "  {0}  没有可变化的永久属性"
+#!define STR_MSG_OLIVIA_GIFT_EMPTY "  {0}  奥利维娅这次没有留下礼物"
+#!define STR_MSG_PANDORA_EMPTY "  {0}  没有可重新分配的永久属性"
+#!define STR_MSG_PANDORA_OVERFLOW "  {0}  永久属性点数超出魔盒容量，未发生变化"
+#!define STR_MSG_PANDORA_RESULT "  {0}  魔盒重分：心之钢 {1}→{2} · 移速 {3}%→{4}% · 减伤 {5}%→{6}% · 治疗 {7}%→{8}%"

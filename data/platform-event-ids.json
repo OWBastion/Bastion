@@ -58,7 +58,6 @@
   "VAMPIRE": "event.186735c6-35c2-4a22-8f2e-4361ccb3f254",
   "GAMBLER_HELPFUL_SOUL": "event.eb63c60b-8767-4dbd-b213-3fa50ceca80a",
   "MIRROR_INVERSION": "event.5123208b-f4b7-4e51-bab2-62d6fea2560f",
-  "PROPHET": "event.71af36de-7295-4b36-9581-22025c69ff49",
   "GAMBLER_WINNER_TAKE_ALL": "event.a2a53b12-f5a8-4cee-a842-6650e56e21df",
   "FATE_PRELUDE": "event.7675f711-b517-4cbb-822e-96ca0417fed1",
   "FATE_VARIATION": "event.a2576563-adb5-4a4b-acf4-f9c1921a50e7",
@@ -66,6 +65,11 @@
   "FATE_FUGUE": "event.991e6fec-eba7-46b8-be6a-45984f9c1541",
   "FATE_RHAPSODY": "event.9c2317c3-826a-4308-83e4-fbeb83e5e72d",
   "SHAPESHIFTER": "event.e910c533-a72c-44be-b725-e5af00301748",
-  "CYCLE_REPLAY": "event.86c7d2f5-e90f-4873-9161-0370b9a58ba6",
-  "GAMBLER_BLACKJACK": "event.c518df12-c48e-4c5e-adfb-07fafc359823"
+  "GAMBLER_BLACKJACK": "event.c518df12-c48e-4c5e-adfb-07fafc359823",
+  "CHAOS_COMMON": "event.f5249f1b-155f-4dcf-918b-b0409823eeac",
+  "CHAOS_RARE": "event.a3ad66df-4a1e-4943-8a55-13ce7b934743",
+  "CHAOS_LEGENDARY": "event.ac538a97-fc6d-43f8-a071-0eac3306afda",
+  "PANDORA_BOX": "event.d589f0aa-d3f6-4b0b-b937-61c951de80f3",
+  "ATTRIBUTE_GAIN": "event.3852b4c2-8315-483e-aace-a57baf5f8075",
+  "ATTRIBUTE_LOSS": "event.a9607818-bc00-42ca-a245-248355038126"
 }

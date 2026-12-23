@@ -17,6 +17,7 @@ def resetPlayerProgressState():
     eventPlayer.heroNumber = 0
     eventPlayer.eventPickPending = 0
     eventPlayer.eventPickCategory = -1
+    eventPlayer.eventOfferChaos = -1
     eventPlayer.progressionDeathCount = 0
     eventPlayer.skipCount = 0
     eventPlayer.runDeathCount = 0
@@ -34,7 +35,7 @@ def resetPlayerProgressState():
     eventPlayer.mod_heal_perma = 0
     eventPlayer.bulwarkCount = 0
     eventPlayer.heart_steel = DEFAULT_HEART_STEEL_DATA.slice(0, HeartSteelData.COUNT)
-    # dlcTimeChallenge: [0:我大受震撼首次观测已结算, 1:祸不单行延迟伤害数, 2:To Be NO.1 单次赢得达标, 3:赌神以 21 点获胜次数]
+    # dlcTimeChallenge: [0: 保留（原「我大受震撼」已随先知退役）, 1:祸不单行延迟伤害数, 2:To Be NO.1 单次赢得达标, 3:赌神以 21 点获胜次数]
     eventPlayer.dlcTimeChallenge = [0, 0, 0, 0]
     eventPlayer.playerOnceEventState = DEFAULT_PLAYER_ONCE_EVENT_STATE.slice(0, PLAYER_ONCE_EVENT_SLOT_COUNT)
     PROFILE_RESET_ACHIEVEMENT_STATE()

@@ -433,12 +433,6 @@ rule "initialize event array":
     eventCatalogWeight[EventId.GAMBLER_ALL_IN_ART_5] = EVT_MECH_17_WEIGHT
     eventCatalogType[EventId.GAMBLER_ALL_IN_ART_5] = EventType.MECH
 
-    eventName[EventId.PROPHET] = STR_EVT_MECH_25_TITLE
-    eventDesc[EventId.PROPHET] = STR_EVT_MECH_25_DESC
-    eventDuration[EventId.PROPHET] = EVT_MECH_25_DURATION
-    eventCatalogWeight[EventId.PROPHET] = EVT_MECH_25_WEIGHT
-    eventCatalogType[EventId.PROPHET] = EventType.MECH
-
     eventName[EventId.SHAPESHIFTER] = STR_EVT_MECH_28_TITLE
     eventDesc[EventId.SHAPESHIFTER] = STR_EVT_MECH_28_DESC.format(Button.RELOAD, EVT_MECH_28_GIANT_SCALE, EVT_MECH_28_GIANT_BONUS_HP, EVT_MECH_28_GIANT_DMG_REDUCTION, EVT_MECH_28_MINI_SCALE, EVT_MECH_28_MINI_HP_CUT, EVT_MECH_28_MINI_SPEED_BOOST)
     eventDuration[EventId.SHAPESHIFTER] = EVT_MECH_28_DURATION
@@ -478,14 +472,47 @@ rule "initialize event array":
     eventCatalogWeight[EventId.FATE_RHAPSODY] = EVT_MECH_27_WEIGHT
     eventCatalogType[EventId.FATE_RHAPSODY] = EventType.MECH
 
-    eventName[EventId.CYCLE_REPLAY] = STR_EVT_MECH_26_TITLE
-    eventDesc[EventId.CYCLE_REPLAY] = STR_EVT_MECH_26_DESC.format(Button.RELOAD, EVT_MECH_26_STEEL_COST, EVT_MECH_26_STEEL_COST * EVT_8_HP_PERCENT_PER_STACK)
-    eventDuration[EventId.CYCLE_REPLAY] = EVT_MECH_26_DURATION
-    eventCatalogWeight[EventId.CYCLE_REPLAY] = EVT_MECH_26_WEIGHT
-    eventCatalogType[EventId.CYCLE_REPLAY] = EventType.MECH
-
     eventName[EventId.GAMBLER_BLACKJACK] = STR_EVT_MECH_29_TITLE
     eventDesc[EventId.GAMBLER_BLACKJACK] = STR_EVT_MECH_29_DESC.format(Button.RELOAD, percent(EVT_MECH_29_POOL_RATIO), Button.INTERACT)
     eventDuration[EventId.GAMBLER_BLACKJACK] = EVT_MECH_29_DURATION
     eventCatalogWeight[EventId.GAMBLER_BLACKJACK] = EVT_MECH_29_WEIGHT
     eventCatalogType[EventId.GAMBLER_BLACKJACK] = EventType.MECH
+
+    # ================================================
+    # Pack 6: 属性叠属性 & 混沌（新增事件；原有枚举值不变）
+    # ================================================
+    eventName[EventId.ATTRIBUTE_GAIN] = STR_EVT_BUFF_41_TITLE
+    eventDesc[EventId.ATTRIBUTE_GAIN] = STR_EVT_BUFF_41_DESC.format(EVT_ATTR_HEART_STEEL_STEP, EVT_ATTR_SPEED_STEP, EVT_ATTR_HEAL_STEP, EVT_ATTR_DR_STEP)
+    eventDuration[EventId.ATTRIBUTE_GAIN] = EVT_BUFF_41_DURATION
+    eventCatalogWeight[EventId.ATTRIBUTE_GAIN] = EVT_BUFF_41_WEIGHT
+    eventCatalogType[EventId.ATTRIBUTE_GAIN] = EventType.BUFF
+
+    eventName[EventId.ATTRIBUTE_LOSS] = STR_EVT_DEBUFF_27_TITLE
+    eventDesc[EventId.ATTRIBUTE_LOSS] = STR_EVT_DEBUFF_27_DESC.format(EVT_ATTR_HEART_STEEL_STEP, EVT_ATTR_SPEED_STEP, EVT_ATTR_HEAL_STEP, EVT_ATTR_DR_STEP)
+    eventDuration[EventId.ATTRIBUTE_LOSS] = EVT_DEBUFF_27_DURATION
+    eventCatalogWeight[EventId.ATTRIBUTE_LOSS] = EVT_DEBUFF_27_WEIGHT
+    eventCatalogType[EventId.ATTRIBUTE_LOSS] = EventType.DEBUFF
+
+    eventName[EventId.CHAOS_COMMON] = STR_EVT_MECH_30_TITLE
+    eventDesc[EventId.CHAOS_COMMON] = STR_EVT_MECH_30_DESC
+    eventDuration[EventId.CHAOS_COMMON] = EVT_MECH_30_DURATION
+    eventCatalogWeight[EventId.CHAOS_COMMON] = EVT_MECH_30_WEIGHT
+    eventCatalogType[EventId.CHAOS_COMMON] = EventType.MECH
+
+    eventName[EventId.CHAOS_RARE] = STR_EVT_MECH_31_TITLE
+    eventDesc[EventId.CHAOS_RARE] = STR_EVT_MECH_31_DESC
+    eventDuration[EventId.CHAOS_RARE] = EVT_MECH_31_DURATION
+    eventCatalogWeight[EventId.CHAOS_RARE] = EVT_MECH_31_WEIGHT
+    eventCatalogType[EventId.CHAOS_RARE] = EventType.MECH
+
+    eventName[EventId.CHAOS_LEGENDARY] = STR_EVT_MECH_32_TITLE
+    eventDesc[EventId.CHAOS_LEGENDARY] = STR_EVT_MECH_32_DESC
+    eventDuration[EventId.CHAOS_LEGENDARY] = EVT_MECH_32_DURATION
+    eventCatalogWeight[EventId.CHAOS_LEGENDARY] = EVT_MECH_32_WEIGHT
+    eventCatalogType[EventId.CHAOS_LEGENDARY] = EventType.MECH
+
+    eventName[EventId.PANDORA_BOX] = STR_EVT_MECH_33_TITLE
+    eventDesc[EventId.PANDORA_BOX] = STR_EVT_MECH_33_DESC
+    eventDuration[EventId.PANDORA_BOX] = EVT_MECH_33_DURATION
+    eventCatalogWeight[EventId.PANDORA_BOX] = EVT_MECH_33_WEIGHT
+    eventCatalogType[EventId.PANDORA_BOX] = EventType.MECH

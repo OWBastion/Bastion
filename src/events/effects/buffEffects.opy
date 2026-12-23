@@ -12,6 +12,8 @@
 # Event effect index (generated): keep include order stable.
 # 下线流程：1) 事件文件内 @Disabled + 注释；2) 移除 eventCatalog 注册与 EVENT_CATALOG_ORDER 顺序项；3) 从此处移除 include。
 
+#!include "buff/oliviaGift.opy"
+#!include "buff/attributeGain.opy"
 #!include "buff/galeBlessing.opy"
 #!include "buff/ironBulwark.opy"
 #!include "buff/lifeSpring.opy"

@@ -114,6 +114,8 @@ rule STR_LICENSE_PERMIT:
 
 #!include "events/allocation/rejectSampling.opy"
 
+#!include "events/allocation/chaosEvent.opy"
+
 # Player progression and event services
 #!include "events/effects/healthPool.opy"
 
@@ -147,6 +149,8 @@ rule STR_LICENSE_PERMIT:
 #!include "events/lifecycle/clearPlayerEvent.opy"
 
 #!include "player/setPlayerHP.opy"
+
+#!include "events/effects/permanentAttributes.opy"
 
 #!include "player/startCombatRegen.opy"
 
