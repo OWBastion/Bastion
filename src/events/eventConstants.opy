@@ -11,8 +11,9 @@
 #!define EVT_RECENT_EVENT_DEDUP_COUNT 10
 # 事件交互长按判定时长（秒）
 #!define EVT_INTERACT_HOLD_TIME 1
-# 自选事件：每通过 N 个新英雄获得一次选择机会 / 每次候选数量 / 确认长按判定时长（秒）
-#!define EVT_PICK_HERO_INTERVAL 2
+# 自选事件：事件结束后的抽取机会间隔（秒，随机区间） / 每次候选数量 / 确认长按判定时长（秒）
+#!define EVT_PICK_INTERVAL_MIN 45
+#!define EVT_PICK_INTERVAL_MAX 60
 #!define EVT_PICK_OFFER_COUNT 3
 #!define EVT_PICK_CONFIRM_HOLD_TIME 0.5
 # 自选事件：先按分类抽取，再在该分类内发牌；分类抽取权重（仅有三类）

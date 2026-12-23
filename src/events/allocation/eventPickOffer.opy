@@ -3,8 +3,9 @@
 #Only remove the following directive if the gamemode does not use tricks such as A+0, A*0, "am" == "**", etc which would otherwise be optimized out.
 #!optimizeStrict
 
-# 自选事件：每通过 EVT_PICK_HERO_INTERVAL 个新英雄获得一次选择（progressHero 累加 eventPickPending）。
-# 空闲且有待选次数时先按 EVT_PICK_CATEGORY_WEIGHT_* 权重掷出分类，再在该分类内从统一候选池发
+# 自选事件：上一事件结束（或首次满足资格）后等待 EVT_PICK_INTERVAL_MIN~MAX 秒获得一次选择机会
+# （eventPickPending，至多 1 次，不累积；未消耗前不开始下一次计时）。
+# 有空闲待选机会时先按 EVT_PICK_CATEGORY_WEIGHT_* 权重掷出分类，再在该分类内从统一候选池发
 # EVT_PICK_OFFER_COUNT 张候选；确认结果写入承诺槽 eventNextIndex，由 assignPlayerEvent 消费。
 # 候选沿用统一候选池（兼容池、权重、硬资格、Unique 唯一性、近期去重），不另设资格规则；
 # 分类只过滤候选范围，普通候选排除混沌牌与仅混沌可抽的团队恶作剧事件。
@@ -21,6 +22,18 @@
 #!define EVENT_PICK_CATEGORY_LABEL(category) (STR_HUD_EVENT_PICK_CAT_BUFF if (category) == EventType.BUFF else STR_HUD_EVENT_PICK_CAT_DEBUFF if (category) == EventType.DEBUFF else STR_HUD_EVENT_PICK_CAT_MECH if (category) == EventType.MECH else "")
 # 生成过程中任一状态变化（死亡/重置/进入事件/菜单或结算卡打开/分类被清）都中止本次发牌并清理现场。
 #!define EVENT_PICK_BUILD_INVALID any([eventPlayer.isAlive() != true, eventPlayer.eventId != -1, eventPlayer.eventNextIndex != -1, eventPlayer.eventPickPending <= 0, eventPlayer.eventCompatibleBasePool == null, eventPlayer.menu != 0, eventPlayer.settlementCardEnd != null, eventPlayer.eventAssigning != true])
+
+
+# 抽取机会计时：只在无当前事件、无已承诺事件、无待选机会、无候选且存活时运行。
+# 事件结束（或首次满足资格）后开始随机 45~60 秒计时；生成待选机会后条件转假并停止计时，
+# 直到机会被确认消耗、下一个事件结束才重新开始下一轮，因此不会积攒多次机会。
+rule "[VishkarEvent]: event pick timer":
+    @Event eachPlayer
+    @Team 1
+    @Condition all([vishkarEventActivated, eventPlayer.hasSpawned(), eventPlayer.isAlive(), PROFILE_EVENT_PLAYER_ELIGIBLE(eventPlayer), eventPlayer.eventId == -1, eventPlayer.eventNextIndex == -1, eventPlayer.eventPickPending == 0, len(eventPlayer.eventOffer) == 0, eventPlayer.eventPickCategory == -1, eventPlayer.eventAssigning == false]) == true
+
+    wait(random.uniform(EVT_PICK_INTERVAL_MIN, EVT_PICK_INTERVAL_MAX), Wait.ABORT_WHEN_FALSE)
+    eventPlayer.eventPickPending = 1
 
 
 rule "[VishkarEvent]: build event offer":
