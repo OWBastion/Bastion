@@ -161,3 +161,5 @@ playervar attributeAllocation
 playervar attributeBefore
 playervar attributeRemaining
 playervar attributeLoopCount
+playervar attributeGainIndex
+playervar attributeLossIndex

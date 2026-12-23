@@ -166,5 +166,7 @@ enum EventId:
     ATTRIBUTE_GAIN
     # 属性叠属性：减益（EventType.DEBUFF）
     ATTRIBUTE_LOSS
+    # 属性叠属性：机制（EventType.MECH）
+    ATTRIBUTE_MECH
     # sentinel only for integrity checks (do not register as an event)
     COUNT

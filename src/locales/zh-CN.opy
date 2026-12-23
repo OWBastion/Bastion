@@ -557,13 +557,15 @@
 #!define STR_EVT_DEBUFF_27_TITLE "属性叠属性：减益"
 #!define STR_EVT_DEBUFF_27_DESC "随机永久失去一项属性：心之钢 -{0} 层 / 移速 -{1}% / 治疗强度 -{2}% / 减伤 -{3}%"
 #!define STR_EVT_MECH_30_TITLE "混沌：普通"
-#!define STR_EVT_MECH_30_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个普通或稀有事件"
+#!define STR_EVT_MECH_30_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个普通事件"
 #!define STR_EVT_MECH_31_TITLE "混沌：质变"
 #!define STR_EVT_MECH_31_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个稀有事件"
 #!define STR_EVT_MECH_32_TITLE "混沌：金色传说"
-#!define STR_EVT_MECH_32_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个传说事件"
+#!define STR_EVT_MECH_32_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个传说（SSR）事件"
 #!define STR_EVT_MECH_33_TITLE "潘多拉的魔盒"
-#!define STR_EVT_MECH_33_DESC "把当前的永久属性折算成属性点后随机重新分配（总量守恒，存在上限）"
+#!define STR_EVT_MECH_33_DESC "随机改变你的永久属性：心之钢、减伤、移速以及治疗强度（折算点数后重新分配，总量守恒）"
+#!define STR_EVT_MECH_34_TITLE "属性叠属性：机制"
+#!define STR_EVT_MECH_34_DESC "随机选择两项不同的永久属性：一项提升、一项降低（心之钢 ±{0} 层 / 移速 ±{1}% / 治疗强度 ±{2}% / 减伤 ±{3}%）"
 
 # 混沌牌揭晓 / 永久属性提示 / 潘多拉的魔盒
 #!define STR_MSG_CHAOS_REVEAL "  {0}  {1} 揭晓：{2}"

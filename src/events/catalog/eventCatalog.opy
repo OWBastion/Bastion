@@ -255,12 +255,6 @@ rule "initialize event array":
     eventCatalogWeight[EventId.JUMP_THRUST] = EVT_MECH_5_WEIGHT
     eventCatalogType[EventId.JUMP_THRUST] = EventType.MECH
 
-    eventName[EventId.GAMBLER_SPEED_CHALLENGE] = STR_EVT_MECH_6_TITLE
-    eventDesc[EventId.GAMBLER_SPEED_CHALLENGE] = STR_EVT_MECH_6_DESC.format(Button.RELOAD, EVT_MECH_6_HEARTSTEEL_COST, EVT_MECH_6_PROB_LOSE_NORMAL - EVT_MECH_6_PROB_WIN_NORMAL, EVT_MECH_6_VAL_NORMAL, 100 - EVT_MECH_6_PROB_LOSE_NORMAL, EVT_MECH_6_VAL_RARE)
-    eventDuration[EventId.GAMBLER_SPEED_CHALLENGE] = EVT_MECH_6_DURATION
-    eventCatalogWeight[EventId.GAMBLER_SPEED_CHALLENGE] = EVT_MECH_6_WEIGHT
-    eventCatalogType[EventId.GAMBLER_SPEED_CHALLENGE] = EventType.MECH
-
     
     
 
@@ -516,3 +510,9 @@ rule "initialize event array":
     eventDuration[EventId.PANDORA_BOX] = EVT_MECH_33_DURATION
     eventCatalogWeight[EventId.PANDORA_BOX] = EVT_MECH_33_WEIGHT
     eventCatalogType[EventId.PANDORA_BOX] = EventType.MECH
+
+    eventName[EventId.ATTRIBUTE_MECH] = STR_EVT_MECH_34_TITLE
+    eventDesc[EventId.ATTRIBUTE_MECH] = STR_EVT_MECH_34_DESC.format(EVT_ATTR_HEART_STEEL_STEP, EVT_ATTR_SPEED_STEP, EVT_ATTR_HEAL_STEP, EVT_ATTR_DR_STEP)
+    eventDuration[EventId.ATTRIBUTE_MECH] = EVT_MECH_34_DURATION
+    eventCatalogWeight[EventId.ATTRIBUTE_MECH] = EVT_MECH_34_WEIGHT
+    eventCatalogType[EventId.ATTRIBUTE_MECH] = EventType.MECH

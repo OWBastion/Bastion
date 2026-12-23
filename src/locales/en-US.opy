@@ -546,13 +546,15 @@
 #!define STR_EVT_DEBUFF_27_TITLE "Attribute Stack: Loss"
 #!define STR_EVT_DEBUFF_27_DESC "Permanently lose a random attribute: Heartsteel -{0} stacks / Speed -{1}% / Healing -{2}% / Damage reduction -{3}%"
 #!define STR_EVT_MECH_30_TITLE "Chaos: Common"
-#!define STR_EVT_MECH_30_DESC "A chaos card that may appear in event picks: immediately triggers a random Common or Rare event"
+#!define STR_EVT_MECH_30_DESC "A chaos card that may appear in event picks: immediately triggers a random Common event"
 #!define STR_EVT_MECH_31_TITLE "Chaos: Transmute"
 #!define STR_EVT_MECH_31_DESC "A chaos card that may appear in event picks: immediately triggers a random Rare event"
 #!define STR_EVT_MECH_32_TITLE "Chaos: Golden Legend"
-#!define STR_EVT_MECH_32_DESC "A chaos card that may appear in event picks: immediately triggers a random Legendary event"
+#!define STR_EVT_MECH_32_DESC "A chaos card that may appear in event picks: immediately triggers a random Legendary (SSR) event"
 #!define STR_EVT_MECH_33_TITLE "Pandora's Box"
-#!define STR_EVT_MECH_33_DESC "Converts your current permanent attributes into points and randomly redistributes them (total conserved, caps enforced)"
+#!define STR_EVT_MECH_33_DESC "Randomly changes your permanent attributes: Heartsteel, damage reduction, speed, and healing (converted to points and redistributed, total conserved)"
+#!define STR_EVT_MECH_34_TITLE "Attribute Stack: Mechanism"
+#!define STR_EVT_MECH_34_DESC "Randomly chooses two different permanent attributes: one increases and one decreases (Heartsteel ±{0} stacks / Speed ±{1}% / Healing ±{2}% / Damage reduction ±{3}%)"
 
 # Chaos reveal / permanent attribute notices / Pandora's Box
 #!define STR_MSG_CHAOS_REVEAL "  {0}  {1} revealed: {2}"

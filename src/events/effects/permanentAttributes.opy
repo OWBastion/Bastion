@@ -6,6 +6,7 @@
 subroutine computePermanentAttributeDelta
 subroutine applyPermanentAttributeDelta
 subroutine rollRandomPermanentAttribute
+subroutine rollOpposingPermanentAttribute
 subroutine reportPermanentAttributeChange
 subroutine redistributePandoraAttributes
 
@@ -38,6 +39,12 @@ macro ATTR_OLIVIA_DELTA(index, sign):
 # 提示显示数值统一保留 1 位小数
 macro ATTR_DISPLAY(value):
     (round((value) * 10) / 10)
+
+# 某属性当前是否还能按方向移动（用于属性叠属性：机制的两项配对与排除）
+macro ATTR_CAN_GAIN(index):
+    (((index) == PermanentAttribute.HEART_STEEL and eventPlayer.heart_steel[HeartSteelData.STACKS] < EVT_ATTR_HEART_STEEL_CAP) or ((index) == PermanentAttribute.SPEED and eventPlayer.mod_speed_perma < EVT_ATTR_SPEED_MAX) or ((index) == PermanentAttribute.HEAL and eventPlayer.mod_heal_perma < EVT_ATTR_HEAL_MAX) or ((index) == PermanentAttribute.DMG_REDUCTION and negToPos(eventPlayer.mod_dmg_perma) < EVT_ATTR_DR_MAX))
+macro ATTR_CAN_LOSE(index):
+    (((index) == PermanentAttribute.HEART_STEEL and eventPlayer.heart_steel[HeartSteelData.STACKS] > 0) or ((index) == PermanentAttribute.SPEED and eventPlayer.mod_speed_perma > EVT_ATTR_SPEED_MIN) or ((index) == PermanentAttribute.HEAL and eventPlayer.mod_heal_perma > EVT_ATTR_HEAL_MIN) or ((index) == PermanentAttribute.DMG_REDUCTION and negToPos(eventPlayer.mod_dmg_perma) > EVT_ATTR_DR_MIN))
 
 # 期望输入：eventPlayer.attributeIndex = 属性，eventPlayer.attributeDelta = 带符号增减量（属性显示单位）。
 # 只改数值，不刷新生命/面板；批量重分配由调用方统一刷新。
@@ -108,6 +115,33 @@ def rollRandomPermanentAttribute():
     eventPlayer.attributeIndex = -1
     if len(eventPlayer.attributeChoices) > 0:
         eventPlayer.attributeIndex = random.choice(eventPlayer.attributeChoices)
+
+# 属性叠属性：机制：在同时存在可提升属性与另一项可降低属性时，随机选出一对不同的 (提升, 降低)；
+# 选择结果存入 attributeGainIndex / attributeLossIndex（-1 表示无可配对）。
+# 先枚举可作为提升项且仍给降低项留出其他选择的属性，再在其未选中的可降低属性里等概率抽取。
+def rollOpposingPermanentAttribute():
+    @Name "[VishkarEvent]: roll opposing permanent attributes"
+
+    eventPlayer.attributeGainIndex = -1
+    eventPlayer.attributeLossIndex = -1
+    eventPlayer.attributeChoices = []
+    for eventPlayer.attributeLoopCount in range(4):
+        eventPlayer.attributeIndex = eventPlayer.attributeLoopCount
+        if ATTR_CAN_GAIN(eventPlayer.attributeIndex) and any([
+            eventPlayer.attributeIndex != PermanentAttribute.HEART_STEEL and ATTR_CAN_LOSE(PermanentAttribute.HEART_STEEL),
+            eventPlayer.attributeIndex != PermanentAttribute.SPEED and ATTR_CAN_LOSE(PermanentAttribute.SPEED),
+            eventPlayer.attributeIndex != PermanentAttribute.HEAL and ATTR_CAN_LOSE(PermanentAttribute.HEAL),
+            eventPlayer.attributeIndex != PermanentAttribute.DMG_REDUCTION and ATTR_CAN_LOSE(PermanentAttribute.DMG_REDUCTION)
+        ]):
+            eventPlayer.attributeChoices.append(eventPlayer.attributeIndex)
+    if len(eventPlayer.attributeChoices) == 0:
+        return
+    eventPlayer.attributeGainIndex = random.choice(eventPlayer.attributeChoices)
+    eventPlayer.attributeChoices = []
+    for eventPlayer.attributeLoopCount in range(4):
+        if eventPlayer.attributeLoopCount != eventPlayer.attributeGainIndex and ATTR_CAN_LOSE(eventPlayer.attributeLoopCount):
+            eventPlayer.attributeChoices.append(eventPlayer.attributeLoopCount)
+    eventPlayer.attributeLossIndex = random.choice(eventPlayer.attributeChoices)
 
 # 按实际生效增量输出属性变化提示；增量为 0 时统一提示无可用属性。
 def reportPermanentAttributeChange():

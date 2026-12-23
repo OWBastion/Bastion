@@ -1057,4 +1057,10 @@ enum MirrorInversionStat:
 # Weight（权重）
 #!define EVT_DEBUFF_27_WEIGHT 0.8
 
+# --- ID 34 (Mech): 属性叠属性：机制 ---
+# Duration（秒）
+#!define EVT_MECH_34_DURATION 5
+# Weight（权重）
+#!define EVT_MECH_34_WEIGHT 0.8
+
 # -----------------------------------------------------------------------------

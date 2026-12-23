@@ -11,7 +11,6 @@
 #!include "mech/stealthCrouch.opy"
 #!include "mech/brakeFailure.opy"
 #!include "mech/jumpThrust.opy"
-#!include "mech/gamblerSpeedChallenge.opy"
 #!include "mech/cheatSkipHero.opy"
 #!include "mech/nestingDoll.opy"
 #!include "mech/valkyrieDescent.opy"
@@ -25,3 +24,4 @@
 #!include "mech/fateRhapsody.opy"
 #!include "mech/gamblerBlackjack.opy"
 #!include "mech/pandoraBox.opy"
+#!include "mech/attributeMech.opy"
