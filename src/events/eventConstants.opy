@@ -83,8 +83,8 @@ enum HeartSteelData:
 # 奥利维娅的礼物：触发概率（%）；命中后随机获得一项小奖励（属性叠属性公共上限与消息见 permanentAttributes.opy）
 #!define EVT_OLIVIA_GIFT_CHANCE 33.33
 #!define EVT_OLIVIA_GIFT_HEART_STEEL 2
-#!define EVT_OLIVIA_GIFT_SPEED 2
-#!define EVT_OLIVIA_GIFT_HEAL 4
+#!define EVT_OLIVIA_GIFT_SPEED 1
+#!define EVT_OLIVIA_GIFT_HEAL 2
 #!define EVT_OLIVIA_GIFT_DR 1
 
 # --- ID 1: 疾风祝福 ---

@@ -8,7 +8,7 @@
 # 下线规范：若下线此事件，请在本文件内将相关 rule 标记为 @Disabled（并写明日期/原因），然后同步移除 eventCatalog 注册、EVENT_CATALOG_ORDER 顺序项与聚合 include。
 #
 # 彩蛋：激活时按 EVT_OLIVIA_GIFT_CHANCE 概率触发；命中后经永久属性公共层随机获得一项小奖励
-# （心之钢 +2 层 / 移速 +2% / 治疗强度 +4% / 减伤 +1%，仍受公共上下限与可用性过滤），未命中无奖励。
+# （心之钢 +2 层 / 移速 +1% / 治疗强度 +2% / 减伤 +1%，仍受公共上下限与可用性过滤），未命中无奖励。
 # 仍是普通增益事件；eventMission 记一次触发闩锁（setPlayerEvent 分配时清零），结算后 requestPlayerEventEnd 收尾。
 
 rule "[VishkarEvent]: 奥利维娅的礼物":
