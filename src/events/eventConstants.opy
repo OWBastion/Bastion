@@ -1049,19 +1049,19 @@ enum MirrorInversionStat:
 # --- ID 41 (Buff): 属性叠属性：增益 ---
 # Duration（秒）
 #!define EVT_BUFF_41_DURATION 5
-# Weight（权重）
-#!define EVT_BUFF_41_WEIGHT 0.8
+# Weight（权重，与平台同步值一致）
+#!define EVT_BUFF_41_WEIGHT 0.6
 
 # --- ID 27 (Debuff): 属性叠属性：减益 ---
 # Duration（秒）
 #!define EVT_DEBUFF_27_DURATION 5
-# Weight（权重）
-#!define EVT_DEBUFF_27_WEIGHT 0.8
+# Weight（权重，与平台同步值一致）
+#!define EVT_DEBUFF_27_WEIGHT 0.6
 
 # --- ID 34 (Mech): 属性叠属性：机制 ---
 # Duration（秒）
 #!define EVT_MECH_34_DURATION 5
-# Weight（权重）
-#!define EVT_MECH_34_WEIGHT 0.8
+# Weight（权重，与平台同步值一致）
+#!define EVT_MECH_34_WEIGHT 0.6
 
 # -----------------------------------------------------------------------------
