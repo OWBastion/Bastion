@@ -24,13 +24,13 @@
 #!define EVENT_PICK_BUILD_INVALID any([eventPlayer.isAlive() != true, eventPlayer.eventId != -1, eventPlayer.eventNextIndex != -1, eventPlayer.eventPickPending <= 0, eventPlayer.eventCompatibleBasePool == null, eventPlayer.menu != 0, eventPlayer.settlementCardEnd != null, eventPlayer.eventAssigning != true])
 
 
-# 抽取机会计时：只在无当前事件、无已承诺事件、无待选机会、无候选且存活时运行。
+# 抽取机会计时：只在无当前事件、无已承诺事件、无待选机会、无候选时运行；死亡不重置计时。
 # 事件结束（或首次满足资格）后开始随机 45~60 秒计时；生成待选机会后条件转假并停止计时，
 # 直到机会被确认消耗、下一个事件结束才重新开始下一轮，因此不会积攒多次机会。
 rule "[VishkarEvent]: event pick timer":
     @Event eachPlayer
     @Team 1
-    @Condition all([vishkarEventActivated, eventPlayer.hasSpawned(), eventPlayer.isAlive(), PROFILE_EVENT_PLAYER_ELIGIBLE(eventPlayer), eventPlayer.eventId == -1, eventPlayer.eventNextIndex == -1, eventPlayer.eventPickPending == 0, len(eventPlayer.eventOffer) == 0, eventPlayer.eventPickCategory == -1, eventPlayer.eventAssigning == false]) == true
+    @Condition all([vishkarEventActivated, eventPlayer.hasSpawned(), PROFILE_EVENT_PLAYER_ELIGIBLE(eventPlayer), eventPlayer.eventId == -1, eventPlayer.eventNextIndex == -1, eventPlayer.eventPickPending == 0, len(eventPlayer.eventOffer) == 0, eventPlayer.eventPickCategory == -1, eventPlayer.eventAssigning == false]) == true
 
     wait(random.uniform(EVT_PICK_INTERVAL_MIN, EVT_PICK_INTERVAL_MAX), Wait.ABORT_WHEN_FALSE)
     eventPlayer.eventPickPending = 1
