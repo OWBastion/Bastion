@@ -76,7 +76,7 @@
 #!define STR_EVT_BUFF_7_TITLE "Flesh Regeneration"
 #!define STR_EVT_BUFF_7_DESC "Gain overhealth equal to {0} + {1}% max HP. Automatically refreshes every {2}s."
 #!define STR_EVT_BUFF_8_TITLE "Heartsteel"
-#!define STR_EVT_BUFF_8_DESC "Gain {0} stacks on death. Each stack permanently grants {1}% max HP."
+#!define STR_EVT_BUFF_8_DESC "Immediately gain {0} Heartsteel stacks. Each stack permanently grants {1}% max HP."
 #!define STR_EVT_BUFF_9_TITLE "Death Delay"
 #!define STR_EVT_BUFF_9_DESC "Fatal damage is delayed until the event ends."
 #!define STR_EVT_BUFF_11_TITLE "Konami Code"
@@ -90,7 +90,7 @@
 #!define STR_EVT_BUFF_16_TITLE "Heartsteel Pro"
 #!define STR_EVT_BUFF_16_DESC "Gain {0} Heartsteel stacks. Temporarily increases max HP based on stacks. Value = Heartsteel stacks x {1}."
 #!define STR_EVT_BUFF_18_TITLE "Q to Win"
-#!define STR_EVT_BUFF_18_DESC "Continuous movement charges Ultimate. During Ultimate, gain {0}% damage reduction."
+#!define STR_EVT_BUFF_18_DESC "Automatically gain Ultimate charge every second. During Ultimate, gain {0}% damage reduction."
 # ------------------------------------------------
 # Debuff Events
 # ------------------------------------------------
@@ -564,6 +564,7 @@
 #!define STR_MSG_ATTR_DR "  {0}  Permanent attribute: Damage reduction {1}{2}% (now {3}%)"
 #!define STR_MSG_ATTR_NONE "  {0}  No permanent attribute can change"
 #!define STR_MSG_OLIVIA_GIFT_EMPTY "  {0}  Olivia left no gift this time"
+#!define STR_MSG_OLIVIA_GIFT_GAIN "  {0}  Olivia's Gift triggered: gained a permanent attribute"
 #!define STR_MSG_PANDORA_EMPTY "  {0}  No permanent attributes to redistribute"
 #!define STR_MSG_PANDORA_OVERFLOW "  {0}  Permanent attribute points exceed the box capacity; nothing changed"
 #!define STR_MSG_PANDORA_RESULT "  {0}  Box redistributed: Heartsteel {1}→{2} · Speed {3}%→{4}% · DR {5}%→{6}% · Healing {7}%→{8}%"

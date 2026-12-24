@@ -28,6 +28,7 @@ rule "[VishkarEvent]: 奥利维娅的礼物":
         else:
             eventPlayer.attributeDelta = ATTR_OLIVIA_DELTA(eventPlayer.attributeIndex, 1)
             applyPermanentAttributeDelta()
+            smallMessage(eventPlayer, STR_MSG_OLIVIA_GIFT_GAIN.format(iconString(Icon.CHECKMARK)))
             reportPermanentAttributeChange()
     else:
         smallMessage(eventPlayer, STR_MSG_OLIVIA_GIFT_EMPTY.format(iconString(Icon.DIAMOND)))

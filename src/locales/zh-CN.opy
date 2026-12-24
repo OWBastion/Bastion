@@ -81,7 +81,7 @@
 #!define STR_EVT_BUFF_7_TITLE "血肉再生"
 #!define STR_EVT_BUFF_7_DESC "获得{0}+{1}%最大生命值的临时生命值，每{2}秒自动刷新"
 #!define STR_EVT_BUFF_8_TITLE "心之钢"
-#!define STR_EVT_BUFF_8_DESC "阵亡后获得{0}层，每层永久提供{1}%最大生命值"
+#!define STR_EVT_BUFF_8_DESC "立即获得{0}层心之钢，每层永久提供{1}%最大生命值"
 #!define STR_EVT_BUFF_9_TITLE "死亡延迟"
 #!define STR_EVT_BUFF_9_DESC "受到致命伤害时，该伤害将被延迟到事件结束后"
 #!define STR_EVT_BUFF_11_TITLE "↑↑↓↓←→←→BABA"
@@ -95,7 +95,7 @@
 #!define STR_EVT_BUFF_16_TITLE "心之钢 Pro"
 #!define STR_EVT_BUFF_16_DESC "获得{0}层心之钢，基于层数临时提升最大生命值，数值为心之钢层数×{1}"
 #!define STR_EVT_BUFF_18_TITLE "我按Q辣"
-#!define STR_EVT_BUFF_18_DESC "持续移动获得终极技能充能，终极技能持续期间获得{0}%伤害减免"
+#!define STR_EVT_BUFF_18_DESC "每秒自动获得终极技能充能，终极技能持续期间获得{0}%伤害减免"
 
 # ------------------------------------------------
 # 减益事件 (Debuff Events)
@@ -575,6 +575,7 @@
 #!define STR_MSG_ATTR_DR "  {0}  永久属性：伤害减免 {1}{2}%（当前 {3}%）"
 #!define STR_MSG_ATTR_NONE "  {0}  没有可变化的永久属性"
 #!define STR_MSG_OLIVIA_GIFT_EMPTY "  {0}  奥利维娅这次没有留下礼物"
+#!define STR_MSG_OLIVIA_GIFT_GAIN "  {0}  奥利维娅的礼物生效：获得一项永久属性"
 #!define STR_MSG_PANDORA_EMPTY "  {0}  没有可重新分配的永久属性"
 #!define STR_MSG_PANDORA_OVERFLOW "  {0}  永久属性点数超出魔盒容量，未发生变化"
 #!define STR_MSG_PANDORA_RESULT "  {0}  魔盒重分：心之钢 {1}→{2} · 移速 {3}%→{4}% · 减伤 {5}%→{6}% · 治疗 {7}%→{8}%"

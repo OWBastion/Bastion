@@ -63,7 +63,7 @@ rule "initialize event array":
     eventCatalogType[EventId.FLESH_REGEN] = EventType.BUFF
 
     eventName[EventId.HEART_OF_STEEL] = STR_EVT_BUFF_8_TITLE
-    eventDesc[EventId.HEART_OF_STEEL] = STR_EVT_BUFF_8_DESC.format(EVT_8_HP_LAYER_PER_DEATH, EVT_8_HP_PERCENT_PER_STACK)
+    eventDesc[EventId.HEART_OF_STEEL] = STR_EVT_BUFF_8_DESC.format(EVT_8_STACK_GAIN, EVT_8_HP_PERCENT_PER_STACK)
     eventDuration[EventId.HEART_OF_STEEL] = EVT_BUFF_8_DURATION
     eventCatalogWeight[EventId.HEART_OF_STEEL] = EVT_BUFF_8_WEIGHT
     eventCatalogType[EventId.HEART_OF_STEEL] = EventType.BUFF
@@ -249,12 +249,6 @@ rule "initialize event array":
     # ================================================
     # Pack 3: Mechanics
     # ================================================
-    eventName[EventId.JUMP_THRUST] = STR_EVT_MECH_5_TITLE
-    eventDesc[EventId.JUMP_THRUST] = STR_EVT_MECH_5_DESC.format(Button.JUMP, negToPos(EVT_MECH_5_DMG_TAKEN))
-    eventDuration[EventId.JUMP_THRUST] = EVT_MECH_5_DURATION
-    eventCatalogWeight[EventId.JUMP_THRUST] = EVT_MECH_5_WEIGHT
-    eventCatalogType[EventId.JUMP_THRUST] = EventType.MECH
-
     
     
 

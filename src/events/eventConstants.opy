@@ -81,7 +81,7 @@ enum HeartSteelData:
 # Weight（权重）
 #!define EVT_BUFF_0_WEIGHT 1.4
 # 奥利维娅的礼物：触发概率（%）；命中后随机获得一项小奖励（属性叠属性公共上限与消息见 permanentAttributes.opy）
-#!define EVT_OLIVIA_GIFT_CHANCE 50
+#!define EVT_OLIVIA_GIFT_CHANCE 33.33
 #!define EVT_OLIVIA_GIFT_HEART_STEEL 2
 #!define EVT_OLIVIA_GIFT_SPEED 2
 #!define EVT_OLIVIA_GIFT_HEAL 4
@@ -152,8 +152,8 @@ enum HeartSteelData:
 # Weight（权重）
 #!define EVT_BUFF_8_WEIGHT 1
 #!define EVT_8_HP_PERCENT_PER_STACK 0.75
-#!define EVT_8_HP_LAYER_PER_DEATH 1
-#!define EVT_8_VISUAL_EFFECT Effect.WINSTON_PRIMAL_RAGE
+# 立即获得的固定心之钢层数（仍乘心之钢获取倍率）
+#!define EVT_8_STACK_GAIN 10
 
 # --- ID 9: 死亡延迟 ---
 # Duration（秒）
@@ -701,7 +701,7 @@ enum GravityAnomalyRoll:
 # Weight（权重）
 #!define EVT_MECH_0_WEIGHT 0.8
 # 锁定的生命值比例 (30%)
-#!define EVT_MECH_0_HP_PERCENT 0.15
+#!define EVT_MECH_0_HP_PERCENT 0.12
 
 # 获得的伤害减免 (%) -99% 几乎无敌
 #!define EVT_MECH_0_DMG_TAKEN -99

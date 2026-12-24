@@ -10,7 +10,6 @@
 #!include "mech/gambler.opy"
 #!include "mech/stealthCrouch.opy"
 #!include "mech/brakeFailure.opy"
-#!include "mech/jumpThrust.opy"
 #!include "mech/cheatSkipHero.opy"
 #!include "mech/nestingDoll.opy"
 #!include "mech/valkyrieDescent.opy"
