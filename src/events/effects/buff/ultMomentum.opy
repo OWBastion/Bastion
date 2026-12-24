@@ -7,10 +7,10 @@
 # Event: EventId.ULT_MOMENTUM
 # 下线规范：若下线此事件，请在本文件内将相关 rule 标记为 @Disabled（并写明日期/原因），然后同步移除 eventCatalog 注册、EVENT_CATALOG_ORDER 顺序项与聚合 include。
 
-rule "Charge while moving":
+rule "Auto charge ultimate":
     @Event eachPlayer
     @Team 1
-    @Condition all([eventPlayer.hasSpawned(), eventPlayer.eventId == EventId.ULT_MOMENTUM, eventPlayer.isMoving(), eventPlayer.getSpeed() != 0]) == true
+    @Condition all([eventPlayer.hasSpawned(), eventPlayer.eventId == EventId.ULT_MOMENTUM]) == true
     
     wait(1, Wait.ABORT_WHEN_FALSE)
     eventPlayer.setUltCharge(eventPlayer.getUltCharge() + EVT_18_ULT_CHARGE_PER_SEC)

@@ -54,7 +54,6 @@ globalvar hashTagWeightVerifyState
 globalvar masteryRunCode
 globalvar runCodeWeightTotal
 globalvar eventCatalogWeightTotal
-globalvar prophetViewers
 
 #Player variables
 
@@ -123,13 +122,6 @@ playervar dlcTimeChallenge 97
 playervar knockback 99
 playervar phaseState 100
 playervar hp_data 101
-# 强制下一个事件类型契约（EventType；-1 = 无契约，因 0==null 会与 BUFF 混淆）。由作弊/赌徒事件写入，drawForcedEvent 消费
-playervar eventForceType 102
-playervar eventForceCount 103
-# 挂起强制契约的来源事件 ID（与 eventForceType 同生命周期；-1 = 无），供连锁挑战追踪「通过某事件触发某事件」
-playervar eventForceSourceId
-# 强制类型抽样中正在校验的标量候选（drawForcedEvent 内部暂存）
-playervar eventForceIndex
 playervar eventSize 104
 playervar eventTargetHP 105
 playervar lastThreatTime 108
@@ -143,14 +135,31 @@ playervar mod_heal_perma
 # 钢铁防线本局完成次数，永久护甲 = 次数 × EVT_2_REWARD_ARMOR
 playervar bulwarkCount
 playervar eventModificationId
-playervar thiefBuffStolen
 playervar eventMatchCounters
 playervar eventNextIndex
 playervar eventAssigning
+# 自选事件：待用选择次数 / 当前候选（EventId 数组，空 = 无候选）/ 确认瞬间暂存的候选下标 / 本次先掷出的分类（-1 = 未掷，0==null 故用 -1 哨兵）
+playervar eventPickPending
+playervar eventOffer
+playervar eventPickIndex
+playervar eventPickCategory
 playervar eventEndTime
-playervar prophetTextId
 
 playervar savedDataIndex
 
 # 通关结算卡显示截止时间（绝对时刻，null = 不显示）：通关置 now+20，玩家菜单"显示结算卡"重置为 now+20；持久 20s 窗口无法复用事件 scratch 槽
 playervar settlementCardEnd
+
+# 自选事件混沌叠加：本次发牌附带的混沌牌（-1 = 无）；与 eventOffer 同生命周期
+playervar eventOfferChaos
+# 永久属性公共层 scratch（属性叠属性/奥利维娅的礼物/潘多拉的魔盒/混沌抽牌共用；事件效果与发牌阶段不并发）
+playervar attributeIndex
+playervar attributeDelta
+playervar attributeApplied
+playervar attributeChoices
+playervar attributeAllocation
+playervar attributeBefore
+playervar attributeRemaining
+playervar attributeLoopCount
+playervar attributeGainIndex
+playervar attributeLossIndex

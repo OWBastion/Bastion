@@ -76,7 +76,7 @@
 #!define STR_EVT_BUFF_7_TITLE "Flesh Regeneration"
 #!define STR_EVT_BUFF_7_DESC "Gain overhealth equal to {0} + {1}% max HP. Automatically refreshes every {2}s."
 #!define STR_EVT_BUFF_8_TITLE "Heartsteel"
-#!define STR_EVT_BUFF_8_DESC "Gain {0} stacks on death. Each stack permanently grants {1}% max HP."
+#!define STR_EVT_BUFF_8_DESC "Immediately gain {0} Heartsteel stacks. Each stack permanently grants {1}% max HP."
 #!define STR_EVT_BUFF_9_TITLE "Death Delay"
 #!define STR_EVT_BUFF_9_DESC "Fatal damage is delayed until the event ends."
 #!define STR_EVT_BUFF_11_TITLE "Konami Code"
@@ -90,7 +90,7 @@
 #!define STR_EVT_BUFF_16_TITLE "Heartsteel Pro"
 #!define STR_EVT_BUFF_16_DESC "Gain {0} Heartsteel stacks. Temporarily increases max HP based on stacks. Value = Heartsteel stacks x {1}."
 #!define STR_EVT_BUFF_18_TITLE "Q to Win"
-#!define STR_EVT_BUFF_18_DESC "Continuous movement charges Ultimate. During Ultimate, gain {0}% damage reduction."
+#!define STR_EVT_BUFF_18_DESC "Automatically gain Ultimate charge every second. During Ultimate, gain {0}% damage reduction."
 # ------------------------------------------------
 # Debuff Events
 # ------------------------------------------------
@@ -213,8 +213,6 @@
 #!define STR_EVT_MECH_24_DESC "Hold {0} to spend {1}% of your Heartsteel stacks. {2}% chance to empty the jackpot and claim all Heartsteel inside."
 #!define STR_EVT_MECH_25_TITLE "Prophet"
 #!define STR_EVT_MECH_25_DESC "For the duration, you can see every valid player's next event, — but not your own."
-#!define STR_EVT_MECH_25_NEXT "→ {0}"
-#!define STR_EVT_MECH_25_UNKNOWN "Unknown"
 #!define STR_EVT_MECH_28_TITLE "Shapeshifter"
 #!define STR_EVT_MECH_28_DESC "Hold {0}: choose a form that lasts until you change it again or the event ends. - Giant: size x {1}, +{2}% bonus HP, {3}% damage reduction, - Mini: size x {4}, max HP -{5}%, {6}% movement speed"
 
@@ -229,6 +227,8 @@
 # ------------------------------------------------
 # {0}=Icon, {1}=Event Name, {2}=Duration
 #!define STR_MSG_EVENT_TRIGGER "  {0}  Event Triggered: {1} ({2})"
+# The picked event was taken by a teammate first
+#!define STR_MSG_EVENT_PICK_TAKEN "  {0}  A teammate took that event; options were regenerated"
 
 # {0}=Seconds
 #!define STR_MSG_DURATION_SEC "{0}s"
@@ -325,6 +325,15 @@
 # Event Detail Format
 # {0}=Name, {1}=Time, {2}=Desc
 #!define STR_HUD_EVENT_TITLE "{0} {1} ({2})"
+
+# Event pick (HUD Text)
+# Category labels
+#!define STR_HUD_EVENT_PICK_CAT_BUFF "Buff"
+#!define STR_HUD_EVENT_PICK_CAT_DEBUFF "Debuff"
+#!define STR_HUD_EVENT_PICK_CAT_MECH "Mech"
+# Title {0}=rolled category, {1}=pending picks; hint {0}=confirm key, {1}{2}{3}=option keys
+#!define STR_HUD_EVENT_PICK_TITLE "Choose your next event · {0} ({1} pending)"
+#!define STR_HUD_EVENT_PICK_HINT "Hold {0}, then press {1} / {2} / {3} to choose"
 
 # Attribute panel
 # {0}=Heartsteel stacks, {1}=Permanent movement speed bonus, {2}=Permanent damage reduction, {3}=Healing power
@@ -467,8 +476,6 @@
 #!define STR_EVT_MECH_27_DESC "Gain damage reduction equal to your missing health percentage, up to {0}%."
 #!define STR_EVT_MECH_26_TITLE "Cheat: Cycle Replay"
 #!define STR_EVT_MECH_26_DESC "Hold {0} to spend {1} Heartsteel stacks (about {2}% max HP).\nYour next event will be your most recent repeatable event."
-#!define STR_EVT_MECH_26_TARGET "Cycle Replay: {0}"
-#!define STR_EVT_MECH_26_NO_TARGET "No replayable event"
 
 # ------------------------------------------------
 # Map Editor
@@ -529,3 +536,35 @@
 #!define STR_EVT_MECH_29_WIN "Win"
 #!define STR_EVT_MECH_29_LOSE "Lose"
 #!define STR_EVT_MECH_29_PUSH "Push"
+
+
+# ------------------------------------------------
+# Attribute stack & Chaos (Pack 6)
+# ------------------------------------------------
+#!define STR_EVT_BUFF_41_TITLE "Attribute Stack: Gain"
+#!define STR_EVT_BUFF_41_DESC "Permanently gain a random attribute: Heartsteel +{0} stacks / Speed +{1}% / Healing +{2}% / Damage reduction +{3}%"
+#!define STR_EVT_DEBUFF_27_TITLE "Attribute Stack: Loss"
+#!define STR_EVT_DEBUFF_27_DESC "Permanently lose a random attribute: Heartsteel -{0} stacks / Speed -{1}% / Healing -{2}% / Damage reduction -{3}%"
+#!define STR_EVT_MECH_30_TITLE "Chaos: Common"
+#!define STR_EVT_MECH_30_DESC "A chaos card that may appear in event picks: immediately triggers a random Common event"
+#!define STR_EVT_MECH_31_TITLE "Chaos: Transmute"
+#!define STR_EVT_MECH_31_DESC "A chaos card that may appear in event picks: immediately triggers a random Rare event"
+#!define STR_EVT_MECH_32_TITLE "Chaos: Golden Legend"
+#!define STR_EVT_MECH_32_DESC "A chaos card that may appear in event picks: immediately triggers a random Legendary (SSR) event"
+#!define STR_EVT_MECH_33_TITLE "Pandora's Box"
+#!define STR_EVT_MECH_33_DESC "Randomly changes your permanent attributes: Heartsteel, damage reduction, speed, and healing (converted to points and redistributed, total conserved)"
+#!define STR_EVT_MECH_34_TITLE "Attribute Stack: Mechanism"
+#!define STR_EVT_MECH_34_DESC "Randomly chooses two different permanent attributes: one increases and one decreases (Heartsteel ±{0} stacks / Speed ±{1}% / Healing ±{2}% / Damage reduction ±{3}%)"
+
+# Chaos reveal / permanent attribute notices / Pandora's Box
+#!define STR_MSG_CHAOS_REVEAL "  {0}  {1} revealed: {2}"
+#!define STR_MSG_ATTR_HEART_STEEL "  {0}  Permanent attribute: Heartsteel {1}{2} stacks (now {3})"
+#!define STR_MSG_ATTR_SPEED "  {0}  Permanent attribute: Movement speed {1}{2}% (now {3}%)"
+#!define STR_MSG_ATTR_HEAL "  {0}  Permanent attribute: Healing power {1}{2}% (now {3}%)"
+#!define STR_MSG_ATTR_DR "  {0}  Permanent attribute: Damage reduction {1}{2}% (now {3}%)"
+#!define STR_MSG_ATTR_NONE "  {0}  No permanent attribute can change"
+#!define STR_MSG_OLIVIA_GIFT_EMPTY "  {0}  Olivia left no gift this time"
+#!define STR_MSG_OLIVIA_GIFT_GAIN "  {0}  Olivia's Gift triggered: gained a permanent attribute"
+#!define STR_MSG_PANDORA_EMPTY "  {0}  No permanent attributes to redistribute"
+#!define STR_MSG_PANDORA_OVERFLOW "  {0}  Permanent attribute points exceed the box capacity; nothing changed"
+#!define STR_MSG_PANDORA_RESULT "  {0}  Box redistributed: Heartsteel {1}→{2} · Speed {3}%→{4}% · DR {5}%→{6}% · Healing {7}%→{8}%"

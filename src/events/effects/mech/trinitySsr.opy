@@ -12,7 +12,7 @@ rule "[VishkarEvent]: 三位一体 (SSR)":
     @Condition all([eventPlayer.hasSpawned(), eventPlayer.eventId == EventId.TRINITY_SSR]) == true
     
     if eventPlayer.isAlive():
-        eventPlayer.mod_dmg_taken = negToPos(min(EVT_MECH_14_DMG_REDUCE_CAP, eventPlayer.getMaxHealth() / EVT_MECH_14_DMG_REDUCE_DIVISOR))
+        eventPlayer.mod_dmg_taken = -min(EVT_MECH_14_DMG_REDUCE_CAP, eventPlayer.getMaxHealth() / EVT_MECH_14_DMG_REDUCE_DIVISOR)
         eventPlayer.mod_speed_event = eventPlayer.mod_dmg_taken * -EVT_MECH_14_SPEED_FACTOR
         updatePlayerStats()
         eventPlayer.heart_steel[HeartSteelData.STACKS] += EVT_MECH_14_HEART_STEEL_PER_TICK * eventPlayer.heart_steel[HeartSteelData.GAIN_MULTIPLIER]

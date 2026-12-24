@@ -81,7 +81,7 @@
 #!define STR_EVT_BUFF_7_TITLE "血肉再生"
 #!define STR_EVT_BUFF_7_DESC "获得{0}+{1}%最大生命值的临时生命值，每{2}秒自动刷新"
 #!define STR_EVT_BUFF_8_TITLE "心之钢"
-#!define STR_EVT_BUFF_8_DESC "阵亡后获得{0}层，每层永久提供{1}%最大生命值"
+#!define STR_EVT_BUFF_8_DESC "立即获得{0}层心之钢，每层永久提供{1}%最大生命值"
 #!define STR_EVT_BUFF_9_TITLE "死亡延迟"
 #!define STR_EVT_BUFF_9_DESC "受到致命伤害时，该伤害将被延迟到事件结束后"
 #!define STR_EVT_BUFF_11_TITLE "↑↑↓↓←→←→BABA"
@@ -95,7 +95,7 @@
 #!define STR_EVT_BUFF_16_TITLE "心之钢 Pro"
 #!define STR_EVT_BUFF_16_DESC "获得{0}层心之钢，基于层数临时提升最大生命值，数值为心之钢层数×{1}"
 #!define STR_EVT_BUFF_18_TITLE "我按Q辣"
-#!define STR_EVT_BUFF_18_DESC "持续移动获得终极技能充能，终极技能持续期间获得{0}%伤害减免"
+#!define STR_EVT_BUFF_18_DESC "每秒自动获得终极技能充能，终极技能持续期间获得{0}%伤害减免"
 
 # ------------------------------------------------
 # 减益事件 (Debuff Events)
@@ -222,8 +222,6 @@
 #!define STR_EVT_MECH_24_DESC "长按{0}消耗{1}%心之钢层数，{2}%概率清空奖池并获得其中所有心之钢层数"
 #!define STR_EVT_MECH_25_TITLE "先知"
 #!define STR_EVT_MECH_25_DESC "可以看到其他玩家的下一个事件"
-#!define STR_EVT_MECH_25_NEXT "→ {0}"
-#!define STR_EVT_MECH_25_UNKNOWN "未知"
 #!define STR_EVT_MECH_28_TITLE "变形大师"
 #!define STR_EVT_MECH_28_DESC "长按{0}：主动选择形态\n巨大膨胀：获得 {2}% 额外生命值，{3}% 伤害减免\n迷你形态：最大生命值 -{5}%，{6}% 移动速度"
 
@@ -239,6 +237,8 @@
 # 原文："{0} 触发事件：{1}（{2}）"
 # {0}=图标, {1}=事件名, {2}=持续时间
 #!define STR_MSG_EVENT_TRIGGER "  {0}  触发事件：{1}（{2}）"
+# 自选事件被队友先选走
+#!define STR_MSG_EVENT_PICK_TAKEN "  {0}  该事件已被队友选中，已重新生成选项"
 
 # 原文："{0}秒"
 # {0}=秒数
@@ -333,6 +333,15 @@
 # 事件详情格式 (HUD Text)
 # {0}=名称, {1}=时间, {2}=描述
 #!define STR_HUD_EVENT_TITLE "{0} {1}（{2}）"
+
+# 自选事件 (HUD Text)
+# 分类标签
+#!define STR_HUD_EVENT_PICK_CAT_BUFF "增益"
+#!define STR_HUD_EVENT_PICK_CAT_DEBUFF "减益"
+#!define STR_HUD_EVENT_PICK_CAT_MECH "机制"
+# 标题 {0}=本次掷出的分类, {1}=待选次数；提示 {0}=确认键, {1}{2}{3}=三个选项键
+#!define STR_HUD_EVENT_PICK_TITLE "选择下一个事件 · {0}（待选 {1}）"
+#!define STR_HUD_EVENT_PICK_HINT "按住 {0}，再按 {1} / {2} / {3} 选择"
 
 # 玩家属性面板
 # {0}=心之钢层数, {1}=永久移速加成, {2}=永久减伤, {3}=治疗强度
@@ -478,8 +487,6 @@
 #!define STR_EVT_MECH_27_DESC "基于已损失生命值百分比获得对应的伤害减免"
 #!define STR_EVT_MECH_26_TITLE "作弊：循环往复"
 #!define STR_EVT_MECH_26_DESC "长按{0}消耗{1}层心之钢（约{2}%最大生命值）\n下一个事件将为最近一次可循环的事件"
-#!define STR_EVT_MECH_26_TARGET "循环往复：{0}"
-#!define STR_EVT_MECH_26_NO_TARGET "没有可循环的事件"
 
 # ------------------------------------------------
 # 地图编辑器
@@ -540,3 +547,35 @@
 #!define STR_EVT_MECH_29_WIN "获胜"
 #!define STR_EVT_MECH_29_LOSE "失败"
 #!define STR_EVT_MECH_29_PUSH "平局"
+
+
+# ------------------------------------------------
+# 属性叠属性 & 混沌 (Pack 6)
+# ------------------------------------------------
+#!define STR_EVT_BUFF_41_TITLE "属性叠属性：增益"
+#!define STR_EVT_BUFF_41_DESC "随机永久获得一项属性：心之钢 +{0} 层 / 移速 +{1}% / 治疗强度 +{2}% / 减伤 +{3}%"
+#!define STR_EVT_DEBUFF_27_TITLE "属性叠属性：减益"
+#!define STR_EVT_DEBUFF_27_DESC "随机永久失去一项属性：心之钢 -{0} 层 / 移速 -{1}% / 治疗强度 -{2}% / 减伤 -{3}%"
+#!define STR_EVT_MECH_30_TITLE "混沌：普通"
+#!define STR_EVT_MECH_30_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个普通事件"
+#!define STR_EVT_MECH_31_TITLE "混沌：质变"
+#!define STR_EVT_MECH_31_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个稀有事件"
+#!define STR_EVT_MECH_32_TITLE "混沌：金色传说"
+#!define STR_EVT_MECH_32_DESC "自选事件中有概率出现的混沌牌：立即随机触发一个传说（SSR）事件"
+#!define STR_EVT_MECH_33_TITLE "潘多拉的魔盒"
+#!define STR_EVT_MECH_33_DESC "随机改变你的永久属性：心之钢、减伤、移速以及治疗强度（折算点数后重新分配，总量守恒）"
+#!define STR_EVT_MECH_34_TITLE "属性叠属性：机制"
+#!define STR_EVT_MECH_34_DESC "随机选择两项不同的永久属性：一项提升、一项降低（心之钢 ±{0} 层 / 移速 ±{1}% / 治疗强度 ±{2}% / 减伤 ±{3}%）"
+
+# 混沌牌揭晓 / 永久属性提示 / 潘多拉的魔盒
+#!define STR_MSG_CHAOS_REVEAL "  {0}  {1} 揭晓：{2}"
+#!define STR_MSG_ATTR_HEART_STEEL "  {0}  永久属性：心之钢 {1}{2} 层（当前 {3} 层）"
+#!define STR_MSG_ATTR_SPEED "  {0}  永久属性：移动速度 {1}{2}%（当前 {3}%）"
+#!define STR_MSG_ATTR_HEAL "  {0}  永久属性：治疗强度 {1}{2}%（当前 {3}%）"
+#!define STR_MSG_ATTR_DR "  {0}  永久属性：伤害减免 {1}{2}%（当前 {3}%）"
+#!define STR_MSG_ATTR_NONE "  {0}  没有可变化的永久属性"
+#!define STR_MSG_OLIVIA_GIFT_EMPTY "  {0}  奥利维娅这次没有留下礼物"
+#!define STR_MSG_OLIVIA_GIFT_GAIN "  {0}  奥利维娅的礼物生效：获得一项永久属性"
+#!define STR_MSG_PANDORA_EMPTY "  {0}  没有可重新分配的永久属性"
+#!define STR_MSG_PANDORA_OVERFLOW "  {0}  永久属性点数超出魔盒容量，未发生变化"
+#!define STR_MSG_PANDORA_RESULT "  {0}  魔盒重分：心之钢 {1}→{2} · 移速 {3}%→{4}% · 减伤 {5}%→{6}% · 治疗 {7}%→{8}%"

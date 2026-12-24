@@ -11,9 +11,7 @@ rule "when a mercy might rez, respawn time is increased":
 
     if eventPlayer.eventId == EventId.NESTING_DOLL:
         return
-    
-    if eventPlayer.eventId == EventId.HEART_OF_STEEL:
-        return
+
     if getPlayersOnHero(Hero.MERCY, Team.1).any(lambda player:
         distance(eventPlayer.getPosition(), player.getPosition()) < 40 and player.isAlive() and player.getAbilityCooldown(Button.ABILITY_2) < 8
     ):

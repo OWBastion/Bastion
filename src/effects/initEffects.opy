@@ -15,12 +15,12 @@ rule "initialize effects":
     # 增益 · 减益 · 总计
     hudSubheader(localPlayer if localPlayer.settlementCardEnd == null else null, STR_HUD_STATS_EVENT.format(localPlayer.eventCount[EventType.BUFF], localPlayer.eventCount[EventType.DEBUFF], localPlayer.eventCount[EventType.BUFF] + localPlayer.eventCount[EventType.DEBUFF] + localPlayer.eventCount[EventType.MECH]), HudPosition.LEFT, 4, rgb(160, 169, 186), HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
 
-    # 属性行
+    # 属性行（保留 1 位小数，与属性公共层的实际增量提示一致；潘多拉的魔盒重分可能产生小数）
     hudSubheader(localPlayer if localPlayer.settlementCardEnd == null else null, STR_HUD_ATTR_PANEL.format(
-        round(localPlayer.heart_steel[HeartSteelData.STACKS]),
-        localPlayer.mod_speed_perma,
-        negToPos(localPlayer.mod_dmg_perma),
-        localPlayer.mod_heal_perma + localPlayer.mod_heal_event
+        round(localPlayer.heart_steel[HeartSteelData.STACKS] * 10) / 10,
+        round(localPlayer.mod_speed_perma * 10) / 10,
+        round(negToPos(localPlayer.mod_dmg_perma) * 10) / 10,
+        round((localPlayer.mod_heal_perma + localPlayer.mod_heal_event) * 10) / 10
     ), HudPosition.LEFT, 5, rgb(160, 169, 186), HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
 
     # --------------------------------------------------------------------------------------------------------------------------------

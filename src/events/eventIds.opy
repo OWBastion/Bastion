@@ -155,5 +155,18 @@ enum EventId:
     CYCLE_REPLAY
     # legacy numeric id: 29
     GAMBLER_BLACKJACK
+    # ---- Chaos (new events appended; existing enum values stay stable) ----
+    # 混沌：普通 / 混沌：质变 / 混沌：金色传说（EventType.MECH，仅作自选混沌牌）
+    CHAOS_COMMON
+    CHAOS_RARE
+    CHAOS_LEGENDARY
+    # 潘多拉的魔盒（EventType.MECH，混沌牌）
+    PANDORA_BOX
+    # 属性叠属性：增益（EventType.BUFF）
+    ATTRIBUTE_GAIN
+    # 属性叠属性：减益（EventType.DEBUFF）
+    ATTRIBUTE_LOSS
+    # 属性叠属性：机制（EventType.MECH）
+    ATTRIBUTE_MECH
     # sentinel only for integrity checks (do not register as an event)
     COUNT
