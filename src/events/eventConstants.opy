@@ -400,7 +400,7 @@ enum GravityAnomalyRoll:
 # --- ID 1 (Debuff): 电磁脉冲 ---
 # Duration（秒）
 # 本事件的 Duration 遵循 HACK_DURATION
-#!define EVT_DEBUFF_1_HACK_DURATION 5
+#!define EVT_DEBUFF_1_HACK_DURATION 8
 # Weight（权重）
 #!define EVT_DEBUFF_1_WEIGHT 1.5
 
