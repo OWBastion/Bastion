@@ -12,7 +12,7 @@ rule "initialize progression effects":
 
     hudText(null if localPlayer.isWinner or localPlayer.getHero() == heroList[localPlayer.heroNumber] or localPlayer.settlementCardEnd != null else localPlayer, iconString(Icon.NO), STR_HUD_NEXT_HERO, STR_HUD_UNLOCKED.format(heroIcon(heroList[localPlayer.heroNumber])), HudPosition.LEFT, 2, rgb(235, 45, 79), rgb(235, 45, 79), rgb(235, 45, 79), HudReeval.VISIBILITY_AND_STRING)
 
-    hudText(localPlayer if localPlayer.isWinner and localPlayer.settlementCardEnd == null else null, iconString(Icon.CHECKMARK), STR_HUD_NEXT_HERO, STR_HUD_CHALLENGE_COMPLETE, HudPosition.LEFT, 2, Color.GREEN, Color.GREEN, Color.GREEN, HudReeval.VISIBILITY_AND_STRING)
+    hudText(localPlayer if localPlayer.isWinner and localPlayer.settlementCardEnd == null else null, iconString(Icon.CHECKMARK), STR_HUD_NEXT_HERO, STR_HUD_CHALLENGE_COMPLETE, HudPosition.LEFT, 2, Color.GREEN, Color.GREEN, Color.GREEN, HudReeval.VISIBILITY)
 
     # 英雄 x/y · 阵亡 x/y
     hudSubheader(localPlayer if localPlayer.heroNumber + 1 < len(heroList) and localPlayer.getHero() == heroList[localPlayer.heroNumber] and localPlayer.settlementCardEnd == null else null, STR_HUD_STATS_HERO_DEATH.format(heroList.index(localPlayer.getHero()) + 1, len(heroList), localPlayer.progressionDeathCount, maxDeath if difficulty != 5 else "∞"), HudPosition.LEFT, 3, Color.WHITE, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
