@@ -13,7 +13,7 @@ rule "Reset to control respawn":
     @Condition eventPlayer.isAlive()
     @Condition eventPlayer.isInSpawnRoom()
     @Condition controlRespawnPosition[eventPlayer.controlJumpIndex]
-    @Condition (any([controlRespawnAxis == 0 and distance(vect(eventPlayer.getPosition().x, 0, 0), vect(controlRespawnPosition[eventPlayer.controlJumpIndex].x, 0, 0)) >= controlRespawnAxisThreshold, controlRespawnAxis == 1 and distance(vect(0, eventPlayer.getPosition().y, 0), vect(0, controlRespawnPosition[eventPlayer.controlJumpIndex].y, 0)) >= controlRespawnAxisThreshold, controlRespawnAxis == 2 and distance(vect(0, 0, eventPlayer.getPosition().z), vect(0, 0, controlRespawnPosition[eventPlayer.controlJumpIndex].z)) >= controlRespawnAxisThreshold])) == true
+    @Condition (any([controlRespawnAxis == 0 and abs(eventPlayer.getPosition().x - controlRespawnPosition[eventPlayer.controlJumpIndex].x) >= controlRespawnAxisThreshold, controlRespawnAxis == 1 and abs(eventPlayer.getPosition().y - controlRespawnPosition[eventPlayer.controlJumpIndex].y) >= controlRespawnAxisThreshold, controlRespawnAxis == 2 and abs(eventPlayer.getPosition().z - controlRespawnPosition[eventPlayer.controlJumpIndex].z) >= controlRespawnAxisThreshold])) == true
 
     eventPlayer.teleport(controlRespawnPosition[eventPlayer.controlJumpIndex])
     eventPlayer.setFacing(directionTowards(eventPlayer.getEyePosition(), controlJumpPosition[eventPlayer.controlJumpIndex].getPosition()), Relativity.TO_WORLD)
