@@ -41,7 +41,7 @@ rule "Display sleep HUD":
     textIDs[3] = [0 for player in bastionPosition]
     for I in range(len(bastionPosition)):
         createProgressBarInWorldText(localPlayer if localPlayer.getHero() == Hero.ANA and getTotalTimeElapsed() - localPlayer.anaSleepLimit[evalOnce(I)] < 30 and distance(distance(localPlayer.getEyePosition(), bastionPosition[evalOnce(I)]) * localPlayer.getFacingDirection() + localPlayer.getEyePosition(), bastionPosition[evalOnce(I)]) <= 4 else null, ((30 - (getTotalTimeElapsed() - localPlayer.anaSleepLimit[evalOnce(I)])) / 30) * 100, STR_ANA_SLEEP_LIMIT_BAR.format(min(30, 30 - (floor(getTotalTimeElapsed() - localPlayer.anaSleepLimit[evalOnce(I)])))), bastionPosition[evalOnce(I)], 1, Clip.NONE, Color.BLUE, Color.WHITE, ProgressWorldTextReeval.VISIBILITY_AND_VALUES)
-        textIDs[3] = [getLastCreatedText() if idx == I else i for i, idx in textIDs[3]]
+        textIDs[3][I] = getLastCreatedText()
     waitUntil(not isHeroBeingPlayed(Hero.ANA, Team.1), Math.INFINITY)
     for I in range(len(textIDs[3])):
         destroyProgressBarInWorldText(textIDs[3][I])
