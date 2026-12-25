@@ -8,7 +8,7 @@
 macro platformMapRevision_HOLLYWOOD_DEFAULT():
     __currentMapText___ = "好莱坞"
 
-    bastionPosition = mapPositionPool.slice(295, 8)
+    bastionPosition = mapPositionPool.slice(299, 8)
     # (-20.813, 9.795, -128.879)
     # (-6.517, 15.305, -105.981)
     # (-14.73, 6.027, -67.67)
@@ -17,10 +17,10 @@ macro platformMapRevision_HOLLYWOOD_DEFAULT():
     # (-1.715, 2.332, 10.867)
     # (-31.241, 4.84, 49.397)
     # (25.884, 7.646, -68.66)
-    resetPosition = mapPositionPool[303] # (-23.64, 3.92, -157.44)
-    endPosition = mapPositionPool[304] # (-48.89, -0.15, 53.12)
-    thirdPersonPosition = mapPositionPool[305] # (-27.291, 3.92, -156.654)
-    creditsPosition = mapPositionPool[306] # (-31.65, 8.96, -175.05)
+    resetPosition = mapPositionPool[307] # (-23.64, 3.92, -157.44)
+    endPosition = mapPositionPool[308] # (-48.89, -0.15, 53.12)
+    thirdPersonPosition = mapPositionPool[309] # (-27.291, 3.92, -156.654)
+    creditsPosition = mapPositionPool[310] # (-31.65, 8.96, -175.05)
 
 # END AUTO-GENERATED PLATFORM MAP REVISION
 

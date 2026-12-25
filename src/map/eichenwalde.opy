@@ -10,7 +10,7 @@ macro platformMapRevision_EICHENWALDE_DEFAULT():
     __currentMapText___ = "艾兴瓦尔德"
     __currentMapClassicText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("艾兴瓦尔德")
 
-    bastionPosition = mapPositionPool.slice(204, 9)
+    bastionPosition = mapPositionPool.slice(208, 9)
     # (124.187, 18.867, -24.169)
     # (117.679, 18.855, -45.604)
     # (93.569, 14.465, -62.383)
@@ -20,16 +20,16 @@ macro platformMapRevision_EICHENWALDE_DEFAULT():
     # (14.67, 5.927, -29.211)
     # (13.209, 11.012, -82.084)
     # (-3.317, 5.01, -13.158)
-    resetPosition = mapPositionPool[213] # (128.06, 10.72, 1.84)
-    endPosition = mapPositionPool[214] # (-26.72, 1.97, -34.09)
-    thirdPersonPosition = mapPositionPool[215] # (131.335, 10.72, 1.098)
-    creditsPosition = mapPositionPool[216] # (132.82, 13.72, 9.04)
+    resetPosition = mapPositionPool[217] # (128.06, 10.72, 1.84)
+    endPosition = mapPositionPool[218] # (-26.72, 1.97, -34.09)
+    thirdPersonPosition = mapPositionPool[219] # (131.335, 10.72, 1.098)
+    creditsPosition = mapPositionPool[220] # (132.82, 13.72, 9.04)
 
 macro platformMapRevision_EICHENWALDE_CLASSIC():
     __currentMapText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("艾兴瓦尔德")
     __currentMapClassicText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("艾兴瓦尔德")
 
-    bastionPosition = mapPositionPool.slice(217, 11)
+    bastionPosition = mapPositionPool.slice(221, 11)
     # (115.78, 14.732, -29.038)
     # (119.48, 18.855, -43.12)
     # (54.429, 23.32, -102.936)
@@ -41,10 +41,10 @@ macro platformMapRevision_EICHENWALDE_CLASSIC():
     # (-32.381, -1.334, 0.005)
     # (70.234, 18.381, -65.979)
     # (8.544, 10.396, -42.598)
-    resetPosition = mapPositionPool[213] # (128.06, 10.72, 1.84)
-    endPosition = mapPositionPool[214] # (-26.72, 1.97, -34.09)
-    thirdPersonPosition = mapPositionPool[215] # (131.335, 10.72, 1.098)
-    creditsPosition = mapPositionPool[216] # (132.82, 13.72, 9.04)
+    resetPosition = mapPositionPool[217] # (128.06, 10.72, 1.84)
+    endPosition = mapPositionPool[218] # (-26.72, 1.97, -34.09)
+    thirdPersonPosition = mapPositionPool[219] # (131.335, 10.72, 1.098)
+    creditsPosition = mapPositionPool[220] # (132.82, 13.72, 9.04)
 
 # END AUTO-GENERATED PLATFORM MAP REVISION
 

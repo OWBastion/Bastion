@@ -9,7 +9,7 @@ macro platformMapRevision_CIRCUIT_ROYAL_DEFAULT():
     __currentMapText___ = "皇家赛道"
     __currentMapClassicText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("皇家赛道")
 
-    bastionPosition = mapPositionPool.slice(157, 11)
+    bastionPosition = mapPositionPool.slice(161, 11)
     # (97.763, 15.967, 29.045)
     # (64.607, 19.071, 23.437)
     # (61.918, 17.956, 15.709)
@@ -21,16 +21,16 @@ macro platformMapRevision_CIRCUIT_ROYAL_DEFAULT():
     # (-15.61, 13, -45.26)
     # (-40.6, 4.25, -35.79)
     # (-67.822, 6.067, -43.245)
-    resetPosition = mapPositionPool[168] # (129.68, 10, 0.04)
-    endPosition = mapPositionPool[169] # (-45.08, 10, -13.37)
-    thirdPersonPosition = mapPositionPool[170] # (135.08, 10, -3.31)
-    creditsPosition = mapPositionPool[171] # (147.52, 11.5, -10.9)
+    resetPosition = mapPositionPool[172] # (129.68, 10, 0.04)
+    endPosition = mapPositionPool[173] # (-45.08, 10, -13.37)
+    thirdPersonPosition = mapPositionPool[174] # (135.08, 10, -3.31)
+    creditsPosition = mapPositionPool[175] # (147.52, 11.5, -10.9)
 
 macro platformMapRevision_CIRCUIT_ROYAL_CLASSIC():
     __currentMapText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("皇家赛道")
     __currentMapClassicText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("皇家赛道")
 
-    bastionPosition = mapPositionPool.slice(172, 7)
+    bastionPosition = mapPositionPool.slice(176, 7)
     # (105.65, 15.95, 14.28)
     # (56.16, 18.97, 21.78)
     # (12.3, 13.18, -27.04)
@@ -38,10 +38,10 @@ macro platformMapRevision_CIRCUIT_ROYAL_CLASSIC():
     # (-14.51, 8, -34.71)
     # (-62.89, 13.3, -45.44)
     # (-46.18, 4.22, -69.18)
-    resetPosition = mapPositionPool[168] # (129.68, 10, 0.04)
-    endPosition = mapPositionPool[179] # (-76.75, 4.03, -74.17)
-    thirdPersonPosition = mapPositionPool[170] # (135.08, 10, -3.31)
-    creditsPosition = mapPositionPool[171] # (147.52, 11.5, -10.9)
+    resetPosition = mapPositionPool[172] # (129.68, 10, 0.04)
+    endPosition = mapPositionPool[183] # (-76.75, 4.03, -74.17)
+    thirdPersonPosition = mapPositionPool[174] # (135.08, 10, -3.31)
+    creditsPosition = mapPositionPool[175] # (147.52, 11.5, -10.9)
 
 # END AUTO-GENERATED PLATFORM MAP REVISION
 

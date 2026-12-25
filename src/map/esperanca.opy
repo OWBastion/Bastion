@@ -8,7 +8,7 @@
 macro platformMapRevision_ESPERANCA_DEFAULT():
     __currentMapText___ = "埃斯佩兰萨"
 
-    bastionPosition = mapPositionPool.slice(228, 12)
+    bastionPosition = mapPositionPool.slice(232, 12)
     # (86.815, -0.268, -54.406)
     # (63.789, 1, -57.796)
     # (14.121, 3.261, -42.146)
@@ -21,11 +21,11 @@ macro platformMapRevision_ESPERANCA_DEFAULT():
     # (-108.094, -1.002, -60.285)
     # (-71.269, 1.05, -49.368)
     # (0.047, -2, -69.042)
-    resetPosition = mapPositionPool[240] # (126.7, -1.64, -81.42)
-    endPosition = mapPositionPool[241] # (-117.37, -3, -45.65)
-    thirdPersonPosition = mapPositionPool[242] # (126.7, -1.64, -90.03)
-    creditsPosition = mapPositionPool[243] # (116.67, -0.29, -82.29)
-    springBoardPosition = mapPositionPool[244] # (-73.72, -3, -34.19)
+    resetPosition = mapPositionPool[244] # (126.7, -1.64, -81.42)
+    endPosition = mapPositionPool[245] # (-117.37, -3, -45.65)
+    thirdPersonPosition = mapPositionPool[246] # (126.7, -1.64, -90.03)
+    creditsPosition = mapPositionPool[247] # (116.67, -0.29, -82.29)
+    springBoardPosition = mapPositionPool[248] # (-73.72, -3, -34.19)
 
 # END AUTO-GENERATED PLATFORM MAP REVISION
 

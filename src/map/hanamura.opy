@@ -9,7 +9,7 @@ macro platformMapRevision_HANAMURA_DEFAULT():
     __currentMapText___ = "花村"
     __currentMapClassicText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("花村")
 
-    bastionPosition = mapPositionPool.slice(245, 11)
+    bastionPosition = mapPositionPool.slice(249, 11)
     # (-19.486, 7.268, -84.64)
     # (2.807, 5, -71.176)
     # (-14.682, 3, -42.659)
@@ -21,26 +21,26 @@ macro platformMapRevision_HANAMURA_DEFAULT():
     # (49.375, 14.557, 18.15)
     # (45.582, 6.009, -9.355)
     # (56.387, 4.257, 13.861)
-    resetPosition = mapPositionPool[256] # (-34.66, 1, -98.8)
-    endPosition = mapPositionPool[257] # (49.02, 6, 18.79)
-    thirdPersonPosition = mapPositionPool[258] # (-30.39, 1, -102.96)
-    creditsPosition = mapPositionPool[259] # (-48.1, 2.5, -116.08)
+    resetPosition = mapPositionPool[260] # (-34.66, 1, -98.8)
+    endPosition = mapPositionPool[261] # (49.02, 6, 18.79)
+    thirdPersonPosition = mapPositionPool[262] # (-30.39, 1, -102.96)
+    creditsPosition = mapPositionPool[263] # (-48.1, 2.5, -116.08)
 
 macro platformMapRevision_HANAMURA_CLASSIC():
     __currentMapText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("花村")
     __currentMapClassicText___ = STR_HUD_MAP_CLASSIC_SUFFIX.format("花村")
 
-    bastionPosition = mapPositionPool.slice(260, 6)
+    bastionPosition = mapPositionPool.slice(264, 6)
     # (-15.46, 9.68, -89.3)
     # (1.87, 5, -41.04)
     # (-6.95, 8.01, -10.86)
     # (27, 0, -7.87)
     # (34.66, 6, 16.47)
     # (63.63, 6, -11.98)
-    resetPosition = mapPositionPool[266] # (-46.98, 1, -101.54)
-    endPosition = mapPositionPool[267] # (72.38, -1.96, -0.16)
-    thirdPersonPosition = mapPositionPool[268] # (-33.2, 1, -115.04)
-    creditsPosition = mapPositionPool[259] # (-48.1, 2.5, -116.08)
+    resetPosition = mapPositionPool[270] # (-46.98, 1, -101.54)
+    endPosition = mapPositionPool[271] # (72.38, -1.96, -0.16)
+    thirdPersonPosition = mapPositionPool[272] # (-33.2, 1, -115.04)
+    creditsPosition = mapPositionPool[263] # (-48.1, 2.5, -116.08)
 
 # END AUTO-GENERATED PLATFORM MAP REVISION
 
