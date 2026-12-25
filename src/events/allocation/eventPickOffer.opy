@@ -158,6 +158,8 @@ rule "[VishkarEvent]: guard weapon input during pick":
     @Event eachPlayer
     @Team 1
     @Condition len(eventPlayer.eventOffer) > 0
+    # 候选跨死亡保留，需显式限定存活，才能在复活后重新触发本规则再次禁用按键。
+    @Condition eventPlayer.isAlive()
 
     eventPlayer.disallowButton(Button.PRIMARY_FIRE)
     eventPlayer.disallowButton(Button.SECONDARY_FIRE)
@@ -168,15 +170,8 @@ rule "[VishkarEvent]: guard weapon input during pick":
     eventPlayer.allowButton(Button.RELOAD)
 
 
-# 死亡后不留半套候选、已掷分类与随附混沌牌：选择次数保留，重生后按最新局面重发。
-rule "[VishkarEvent]: clear event offer on death":
-    @Event playerDied
-    @Team 1
-    @Condition len(eventPlayer.eventOffer) > 0 or eventPlayer.eventPickCategory != -1 or eventPlayer.eventOfferChaos != -1
-
-    eventPlayer.eventOffer = []
-    eventPlayer.eventPickCategory = -1
-    eventPlayer.eventOfferChaos = -1
+# 阵亡不重掷已发出的候选：完整候选（含分类与随附混沌牌）跨死亡保留，复活后继续选同一套牌；
+# 发牌中途阵亡的半成品由生成流程的 EVENT_PICK_BUILD_INVALID / lbl_pick_build_abort 清理。
 
 
 # 顶部标题（含本次分类与待选次数）与按键提示 + 视线上的三张卡片（名字一行、按键与描述一行）。
