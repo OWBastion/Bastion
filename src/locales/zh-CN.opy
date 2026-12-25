@@ -5,8 +5,8 @@
 #!define STR_MODE_CODE "国服代码【SVMQK】| 亚服【1ACCZ】"
 
 # 描述文本 - 标题与状态
-#!define STR_DESC_EVENT_STATUS "随机事件 5.0 贪婪之徒 已上线"
-#!define STR_DESC_GAMEPLAY_TAG "!!!使用全英雄逃出生天!!!"
+#!define STR_DESC_EVENT_STATUS "随机事件 6.0 混乱将至"
+#!define STR_DESC_GAMEPLAY_TAG "经典躲避堡垒逃脱+自选事件组合！"
 
 # 描述文本 - 元数据
 #!define STR_DESC_LAST_UPDATE_PREFIX "最近更新："
