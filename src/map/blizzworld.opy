@@ -20,7 +20,7 @@ macro platformMapRevision_BLIZZARD_WORLD_DEFAULT():
     # (3.004, 11.256, 60.072)
     # (3.136, 5.032, 45.074)
     # (-12.944, 5.605, 25.55)
-    # (2.772, -6.5, -6.9)
+    # (2.772, 0.2, -6.9)
     resetPosition = mapPositionPool[93] # (-150.25, 0.83, 104.51)
     endPosition = mapPositionPool[94] # (26.53, -4.1, -7.83)
     thirdPersonPosition = mapPositionPool[95] # (-149.17, 0.83, 100.85)
