@@ -557,7 +557,7 @@
 #!define STR_EVT_MECH_34_DESC "Randomly chooses two different permanent attributes: one increases and one decreases (Heartsteel ±{0} stacks / Speed ±{1}% / Healing ±{2}% / Damage reduction ±{3}%)"
 
 # Chaos reveal / permanent attribute notices / Pandora's Box
-#!define STR_MSG_CHAOS_REVEAL "  {0}  {1} revealed: {2}"
+#!define STR_MSG_CHAOS_REVEAL "  {0}  Transmuted: {1}"
 #!define STR_MSG_ATTR_HEART_STEEL "  {0}  Permanent attribute: Heartsteel {1}{2} stacks (now {3})"
 #!define STR_MSG_ATTR_SPEED "  {0}  Permanent attribute: Movement speed {1}{2}% (now {3}%)"
 #!define STR_MSG_ATTR_HEAL "  {0}  Permanent attribute: Healing power {1}{2}% (now {3}%)"
@@ -565,6 +565,4 @@
 #!define STR_MSG_ATTR_NONE "  {0}  No permanent attribute can change"
 #!define STR_MSG_OLIVIA_GIFT_EMPTY "  {0}  Olivia left no gift this time"
 #!define STR_MSG_OLIVIA_GIFT_GAIN "  {0}  Olivia's Gift triggered: gained a permanent attribute"
-#!define STR_MSG_PANDORA_EMPTY "  {0}  No permanent attributes to redistribute"
-#!define STR_MSG_PANDORA_OVERFLOW "  {0}  Permanent attribute points exceed the box capacity; nothing changed"
-#!define STR_MSG_PANDORA_RESULT "  {0}  Box redistributed: Heartsteel {1}→{2} · Speed {3}%→{4}% · DR {5}%→{6}% · Healing {7}%→{8}%"
+#!define STR_MSG_PANDORA_RESULT "  {0}  Transmuted: Heartsteel {1}→{2} · Speed {3}%→{4}% · DR {5}%→{6}% · Healing {7}%→{8}%"

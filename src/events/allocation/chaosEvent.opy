@@ -10,7 +10,7 @@ subroutine resolveChaosGatewayEvent
 # 出现时本次发牌为 2 张同分类普通候选 + 1 张混沌牌（eventOfferChaos），至多一张。
 # 只有掷出的分类原本有 >= EVT_PICK_OFFER_COUNT 个候选时才参与，保证 2 张普通候选可发完。
 # 混沌牌先按各自同步权重（普通 1 / 质变 0.8 / 金色传说 0.6 / 潘多拉 0.8）在可用牌中加权抽一张；
-# 潘多拉魔盒在永久属性净点数 <= 0 或超过容量时不可重分，直接不入池，避免无效牌。
+# 潘多拉魔盒在永久属性净点数 <= 0 时不可重分，直接不入池，避免无效牌。
 # 抽牌结果写入 eventPlayer.eventOfferChaos（-1 = 未出现）；不消耗候选池 eventTempIndex 中的普通事件。
 def rollChaosOffer():
     @Name "[VishkarEvent]: roll chaos offer"
@@ -23,7 +23,7 @@ def rollChaosOffer():
 
     # 候选池与 eventTempIndex 留给普通分类候选；只用发牌流程自身的 eventLoopCount / eventCandidateIndex[3] 暂存。
     eventPlayer.eventLoopCount = eventCatalogWeight[EventId.CHAOS_COMMON] + eventCatalogWeight[EventId.CHAOS_RARE] + eventCatalogWeight[EventId.CHAOS_LEGENDARY]
-    if PANDORA_ATTRIBUTE_POINTS(eventPlayer) > 0 and PANDORA_ATTRIBUTE_POINTS(eventPlayer) <= EVT_PANDORA_MAX_POINTS:
+    if PANDORA_ATTRIBUTE_POINTS(eventPlayer) > 0:
         eventPlayer.eventLoopCount += eventCatalogWeight[EventId.PANDORA_BOX]
     if eventPlayer.eventLoopCount <= 0:
         return
@@ -34,7 +34,7 @@ def rollChaosOffer():
         eventPlayer.eventOfferChaos = EventId.CHAOS_RARE
     elif eventPlayer.eventCandidateIndex[3] - eventCatalogWeight[EventId.CHAOS_COMMON] - eventCatalogWeight[EventId.CHAOS_RARE] < eventCatalogWeight[EventId.CHAOS_LEGENDARY]:
         eventPlayer.eventOfferChaos = EventId.CHAOS_LEGENDARY
-    elif PANDORA_ATTRIBUTE_POINTS(eventPlayer) > 0 and PANDORA_ATTRIBUTE_POINTS(eventPlayer) <= EVT_PANDORA_MAX_POINTS:
+    elif PANDORA_ATTRIBUTE_POINTS(eventPlayer) > 0:
         eventPlayer.eventOfferChaos = EventId.PANDORA_BOX
     else:
         eventPlayer.eventOfferChaos = EventId.CHAOS_COMMON
@@ -100,4 +100,4 @@ def resolveChaosGatewayEvent():
         eventPlayer.eventTempIndex = eventPlayer.eventCompatibleBasePool.filter(lambda candidateIndex: candidateIndex not in EVT_CHAOS_CARD_EVENTS)
         logToInspector("[混沌] {0} 无可用结果事件，使用全部兼容事件".format(eventName[eventPlayer.attributeIndex]))
     rejecSampling()
-    smallMessage(eventPlayer, STR_MSG_CHAOS_REVEAL.format(abilityIconString(Hero.SOMBRA, Button.ULTIMATE), eventName[eventPlayer.attributeIndex], eventName[eventPlayer.eventCandidateIndex]))
+    smallMessage(eventPlayer, STR_MSG_CHAOS_REVEAL.format(abilityIconString(Hero.SOMBRA, Button.ULTIMATE), eventName[eventPlayer.eventCandidateIndex]))

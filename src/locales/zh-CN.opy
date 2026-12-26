@@ -568,7 +568,7 @@
 #!define STR_EVT_MECH_34_DESC "随机选择两项不同的永久属性：一项提升、一项降低（心之钢 ±{0} 层 / 移速 ±{1}% / 治疗强度 ±{2}% / 减伤 ±{3}%）"
 
 # 混沌牌揭晓 / 永久属性提示 / 潘多拉的魔盒
-#!define STR_MSG_CHAOS_REVEAL "  {0}  {1} 揭晓：{2}"
+#!define STR_MSG_CHAOS_REVEAL "  {0}  已质变：{1}"
 #!define STR_MSG_ATTR_HEART_STEEL "  {0}  永久属性：心之钢 {1}{2} 层（当前 {3} 层）"
 #!define STR_MSG_ATTR_SPEED "  {0}  永久属性：移动速度 {1}{2}%（当前 {3}%）"
 #!define STR_MSG_ATTR_HEAL "  {0}  永久属性：治疗强度 {1}{2}%（当前 {3}%）"
@@ -576,6 +576,4 @@
 #!define STR_MSG_ATTR_NONE "  {0}  没有可变化的永久属性"
 #!define STR_MSG_OLIVIA_GIFT_EMPTY "  {0}  奥利维娅这次没有留下礼物"
 #!define STR_MSG_OLIVIA_GIFT_GAIN "  {0}  奥利维娅的礼物生效：获得一项永久属性"
-#!define STR_MSG_PANDORA_EMPTY "  {0}  没有可重新分配的永久属性"
-#!define STR_MSG_PANDORA_OVERFLOW "  {0}  永久属性点数超出魔盒容量，未发生变化"
-#!define STR_MSG_PANDORA_RESULT "  {0}  魔盒重分：心之钢 {1}→{2} · 移速 {3}%→{4}% · 减伤 {5}%→{6}% · 治疗 {7}%→{8}%"
+#!define STR_MSG_PANDORA_RESULT "  {0}  已质变：心之钢 {1}→{2} · 移速 {3}%→{4}% · 减伤 {5}%→{6}% · 治疗 {7}%→{8}%"

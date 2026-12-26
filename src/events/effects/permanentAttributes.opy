@@ -24,9 +24,9 @@ enum PermanentAttribute:
     DMG_REDUCTION
     COUNT
 
-# 属性点上限（单位）：1 单位 = 10 层心之钢 = 8% 移速 = 20% 治疗强度 = 4% 减伤
-macro ATTR_CAP_UNITS(index):
-    (EVT_ATTR_HEART_STEEL_CAP / EVT_PANDORA_HEART_STEEL_PER_UNIT if (index) == PermanentAttribute.HEART_STEEL else EVT_ATTR_SPEED_MAX / EVT_PANDORA_SPEED_PER_UNIT if (index) == PermanentAttribute.SPEED else EVT_ATTR_HEAL_MAX / EVT_PANDORA_HEAL_PER_UNIT if (index) == PermanentAttribute.HEAL else EVT_ATTR_DR_MAX / EVT_PANDORA_DR_PER_UNIT)
+# 潘多拉重分单属性上限（单位）：心之钢 200 层 / 移速 50% / 减伤 50% / 治疗强度无上限（至多拿全部净点数）
+macro PANDORA_CAP_UNITS(index):
+    (EVT_ATTR_HEART_STEEL_CAP / EVT_PANDORA_HEART_STEEL_PER_UNIT if (index) == PermanentAttribute.HEART_STEEL else EVT_PANDORA_SPEED_CAP / EVT_PANDORA_SPEED_PER_UNIT if (index) == PermanentAttribute.SPEED else EVT_PANDORA_DR_CAP / EVT_PANDORA_DR_PER_UNIT if (index) == PermanentAttribute.DMG_REDUCTION else PANDORA_ATTRIBUTE_POINTS(eventPlayer))
 
 # 属性叠属性单步数值（带方向符号）
 macro ATTR_STEP_DELTA(index, sign):
@@ -160,8 +160,8 @@ def reportPermanentAttributeChange():
 
 # 潘多拉的魔盒：把当前四项永久属性按固定换算折算成点数后随机重分，总点数守恒。
 # 边界规则：
-#   - 净点数 <= 0：不改动并提示（避免把负数属性或空气变成点数）；
-#   - 净点数 > 总容量 31.75 单位：不改动并提示（不强行截断超出上限的历史属性）；
+#   - 净点数 <= 0：不改动且不提示（避免把负数属性或空气变成点数）；
+#   - 不设总点数上限：净点数 > 0 即可重分，超出心之钢/移速/减伤上限的余量全部进入无上限的治疗强度；
 #   - 负属性按负点数计入净额，重分后四项都落在各自区间内；
 #   - 随机顺序 + 前 3 项按随机比例切分 + 末项收尾，剩余额度按同一随机顺序补满，单次 4 步有界循环，不产生死循环。
 def redistributePandoraAttributes():
@@ -175,10 +175,6 @@ def redistributePandoraAttributes():
     ]
     eventPlayer.attributeRemaining = PANDORA_ATTRIBUTE_POINTS(eventPlayer)
     if eventPlayer.attributeRemaining <= 0:
-        smallMessage(eventPlayer, STR_MSG_PANDORA_EMPTY.format(abilityIconString(Hero.SOMBRA, Button.ULTIMATE)))
-        return
-    if eventPlayer.attributeRemaining > EVT_PANDORA_MAX_POINTS:
-        smallMessage(eventPlayer, STR_MSG_PANDORA_OVERFLOW.format(abilityIconString(Hero.SOMBRA, Button.ULTIMATE)))
         return
 
     # 随机排列四项属性（0..3）
@@ -193,40 +189,34 @@ def redistributePandoraAttributes():
     # 前 3 项各取剩余点数的随机比例（不超过各自上限），第 4 项收下剩余（不超过上限）
     for eventPlayer.attributeLoopCount in range(3):
         eventPlayer.attributeIndex = eventPlayer.attributeChoices[eventPlayer.attributeLoopCount]
-        eventPlayer.attributeDelta = min(ATTR_CAP_UNITS(eventPlayer.attributeIndex), eventPlayer.attributeRemaining * random.uniform(0, 1))
+        eventPlayer.attributeDelta = min(PANDORA_CAP_UNITS(eventPlayer.attributeIndex), eventPlayer.attributeRemaining * random.uniform(0, 1))
         eventPlayer.attributeAllocation[eventPlayer.attributeIndex] = eventPlayer.attributeDelta
         eventPlayer.attributeRemaining -= eventPlayer.attributeDelta
     eventPlayer.attributeIndex = eventPlayer.attributeChoices[3]
-    eventPlayer.attributeDelta = min(ATTR_CAP_UNITS(eventPlayer.attributeIndex), eventPlayer.attributeRemaining)
+    eventPlayer.attributeDelta = min(PANDORA_CAP_UNITS(eventPlayer.attributeIndex), eventPlayer.attributeRemaining)
     eventPlayer.attributeAllocation[eventPlayer.attributeIndex] = eventPlayer.attributeDelta
     eventPlayer.attributeRemaining -= eventPlayer.attributeDelta
     # 剩余额度按随机顺序一次性补满（总容量 >= 总点数保证一遍足够）
     for eventPlayer.attributeLoopCount in range(4):
         eventPlayer.attributeIndex = eventPlayer.attributeChoices[eventPlayer.attributeLoopCount]
-        eventPlayer.attributeDelta = min(ATTR_CAP_UNITS(eventPlayer.attributeIndex) - eventPlayer.attributeAllocation[eventPlayer.attributeIndex], max(0, eventPlayer.attributeRemaining))
+        eventPlayer.attributeDelta = min(PANDORA_CAP_UNITS(eventPlayer.attributeIndex) - eventPlayer.attributeAllocation[eventPlayer.attributeIndex], max(0, eventPlayer.attributeRemaining))
         eventPlayer.attributeAllocation[eventPlayer.attributeIndex] += eventPlayer.attributeDelta
         eventPlayer.attributeRemaining -= eventPlayer.attributeDelta
 
-    # 目标值都在合法区间内，经公共夹取层落位
-    eventPlayer.attributeIndex = PermanentAttribute.HEART_STEEL
-    eventPlayer.attributeDelta = eventPlayer.attributeAllocation[PermanentAttribute.HEART_STEEL] * EVT_PANDORA_HEART_STEEL_PER_UNIT - eventPlayer.heart_steel[HeartSteelData.STACKS]
-    computePermanentAttributeDelta()
-    eventPlayer.attributeIndex = PermanentAttribute.SPEED
-    eventPlayer.attributeDelta = eventPlayer.attributeAllocation[PermanentAttribute.SPEED] * EVT_PANDORA_SPEED_PER_UNIT - eventPlayer.mod_speed_perma
-    computePermanentAttributeDelta()
-    eventPlayer.attributeIndex = PermanentAttribute.HEAL
-    eventPlayer.attributeDelta = eventPlayer.attributeAllocation[PermanentAttribute.HEAL] * EVT_PANDORA_HEAL_PER_UNIT - eventPlayer.mod_heal_perma
-    computePermanentAttributeDelta()
-    eventPlayer.attributeIndex = PermanentAttribute.DMG_REDUCTION
-    eventPlayer.attributeDelta = eventPlayer.attributeAllocation[PermanentAttribute.DMG_REDUCTION] * EVT_PANDORA_DR_PER_UNIT - negToPos(eventPlayer.mod_dmg_perma)
-    computePermanentAttributeDelta()
+    # 潘多拉重分上限与全局永久属性上限解耦，直接落位（不经过全局夹取层）
+    eventPlayer.heart_steel[HeartSteelData.STACKS] = eventPlayer.attributeAllocation[PermanentAttribute.HEART_STEEL] * EVT_PANDORA_HEART_STEEL_PER_UNIT
+    eventPlayer.mod_speed_perma = eventPlayer.attributeAllocation[PermanentAttribute.SPEED] * EVT_PANDORA_SPEED_PER_UNIT
+    eventPlayer.mod_heal_perma = eventPlayer.attributeAllocation[PermanentAttribute.HEAL] * EVT_PANDORA_HEAL_PER_UNIT
+    eventPlayer.mod_dmg_perma = -eventPlayer.attributeAllocation[PermanentAttribute.DMG_REDUCTION] * EVT_PANDORA_DR_PER_UNIT
 
     updatePlayerStats()
     setPlayerHP()
-    smallMessage(eventPlayer, STR_MSG_PANDORA_RESULT.format(
-        iconString(Icon.DIAMOND),
-        ATTR_DISPLAY(eventPlayer.attributeBefore[0]), ATTR_DISPLAY(eventPlayer.heart_steel[HeartSteelData.STACKS]),
-        ATTR_DISPLAY(eventPlayer.attributeBefore[1]), ATTR_DISPLAY(eventPlayer.mod_speed_perma),
-        ATTR_DISPLAY(eventPlayer.attributeBefore[2]), ATTR_DISPLAY(negToPos(eventPlayer.mod_dmg_perma)),
-        ATTR_DISPLAY(eventPlayer.attributeBefore[3]), ATTR_DISPLAY(eventPlayer.mod_heal_perma)
-    ))
+    # 重分后四项属性与重分前完全一致时不提示
+    if eventPlayer.attributeBefore[0] != eventPlayer.heart_steel[HeartSteelData.STACKS] or eventPlayer.attributeBefore[1] != eventPlayer.mod_speed_perma or eventPlayer.attributeBefore[2] != negToPos(eventPlayer.mod_dmg_perma) or eventPlayer.attributeBefore[3] != eventPlayer.mod_heal_perma:
+        smallMessage(eventPlayer, STR_MSG_PANDORA_RESULT.format(
+            iconString(Icon.DIAMOND),
+            ATTR_DISPLAY(eventPlayer.attributeBefore[0]), ATTR_DISPLAY(eventPlayer.heart_steel[HeartSteelData.STACKS]),
+            ATTR_DISPLAY(eventPlayer.attributeBefore[1]), ATTR_DISPLAY(eventPlayer.mod_speed_perma),
+            ATTR_DISPLAY(eventPlayer.attributeBefore[2]), ATTR_DISPLAY(negToPos(eventPlayer.mod_dmg_perma)),
+            ATTR_DISPLAY(eventPlayer.attributeBefore[3]), ATTR_DISPLAY(eventPlayer.mod_heal_perma)
+        ))

@@ -1024,8 +1024,9 @@ enum MirrorInversionStat:
 #!define EVT_PANDORA_SPEED_PER_UNIT 8
 #!define EVT_PANDORA_HEAL_PER_UNIT 20
 #!define EVT_PANDORA_DR_PER_UNIT 4
-# 总容量：心之钢 20 + 移速 3.75 + 治疗强度 3 + 减伤 5 = 31.75 单位
-#!define EVT_PANDORA_MAX_POINTS 31.75
+# 潘多拉重分上限（与全局永久属性上限解耦）：心之钢 200 层 / 移速 50% / 减伤 50%；治疗强度不设上限
+#!define EVT_PANDORA_SPEED_CAP 50
+#!define EVT_PANDORA_DR_CAP 50
 # 当前永久属性折算点数（负数计入净额；客户端/服务端同式）
 #!define PANDORA_ATTRIBUTE_POINTS(player) ((player).heart_steel[HeartSteelData.STACKS] / EVT_PANDORA_HEART_STEEL_PER_UNIT + (player).mod_speed_perma / EVT_PANDORA_SPEED_PER_UNIT + (player).mod_heal_perma / EVT_PANDORA_HEAL_PER_UNIT + negToPos((player).mod_dmg_perma) / EVT_PANDORA_DR_PER_UNIT)
 
