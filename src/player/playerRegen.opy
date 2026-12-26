@@ -17,7 +17,7 @@ rule "Run passive regen":
     if any([
         eventPlayer.isDead(),
         eventPlayer.getNormalizedHealth() == 1,
-        eventPlayer.heal_recv <= -100
+        eventPlayer.heal_recv <= EVT_HEAL_BAN_THRESHOLD
     ]):
         return
 
@@ -33,7 +33,7 @@ rule "Run passive regen":
         eventPlayer.passiveRegenBlocked,
         eventPlayer.isDead(),
         eventPlayer.getNormalizedHealth() == 1,
-        eventPlayer.heal_recv <= -100,
+        eventPlayer.heal_recv <= EVT_HEAL_BAN_THRESHOLD,
         eventPlayer.healID == 0
     ]), Math.INFINITY)
     if eventPlayer.healID != 0:

@@ -33,6 +33,9 @@
 #!define EVT_CHAOS_RARITY_SSR_MAX 0.4
 #!define EVT_CHAOS_RARITY_SR_MAX 0.8
 
+# 禁疗阈值：治疗修正字段（mod_heal_event / heal_recv）不高于此值时视为禁疗，禁疗优先于任何正治疗强度
+#!define EVT_HEAL_BAN_THRESHOLD -100
+
 enum EventType:
     BUFF = 0
     DEBUFF
