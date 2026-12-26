@@ -41,7 +41,7 @@ rule "initialize effects":
         null if localPlayer.eventId == -1 or localPlayer.settlementCardEnd != null else localPlayer,
         null,
         null,
-        eventDesc[localPlayer.eventId],
+        eventDesc[localPlayer.eventId].replace("\n", "") if localPlayer.eventId != -1 else "",
         HudPosition.TOP, 4, Color.WHITE, Color.WHITE, rgb(255, 255, 255, 255), HudReeval.VISIBILITY_AND_STRING, SpecVisibility.DEFAULT
     )
 

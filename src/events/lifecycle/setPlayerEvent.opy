@@ -90,6 +90,6 @@ def setPlayerEvent():
             eventPlayer,
             STR_MSG_EVENT_EFFECT.format(
                 abilityIconString(Hero.SOMBRA, Button.ULTIMATE),
-                eventDesc[eventPlayer.eventId]
+                eventDesc[eventPlayer.eventId].replace("\n", "")
             )
         )
