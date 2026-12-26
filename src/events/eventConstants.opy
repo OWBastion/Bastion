@@ -526,7 +526,7 @@ enum GravityAnomalyRoll:
 # Duration（秒）
 #!define EVT_DEBUFF_9_DURATION 30
 # Weight（权重）
-#!define EVT_DEBUFF_9_WEIGHT 1.4
+#!define EVT_DEBUFF_9_WEIGHT 0.4
 # 扩散伤害系数 (承受原始伤害的百分比)
 #!define EVT_DEBUFF_9_DMG_FACTOR 0.5
 
@@ -548,7 +548,7 @@ enum GravityAnomalyRoll:
 # Duration（秒）
 #!define EVT_DEBUFF_11_DURATION 4
 # Weight（权重）
-#!define EVT_DEBUFF_11_WEIGHT 1
+#!define EVT_DEBUFF_11_WEIGHT 0.6
 # 延迟时间 (秒)
 #!define EVT_DEBUFF_11_DELAY 1.5
 
@@ -650,7 +650,7 @@ enum GravityAnomalyRoll:
 # Duration（秒）
 #!define EVT_DEBUFF_25_DURATION 30
 # Weight（权重）
-#!define EVT_DEBUFF_25_WEIGHT 1
+#!define EVT_DEBUFF_25_WEIGHT 0.8
 # 触发距离 (米)
 #!define EVT_DEBUFF_25_TRIGGER_RADIUS 6
 # 击退冲量
@@ -920,7 +920,7 @@ enum GravityAnomalyRoll:
 
 # --- ID 18 (Mech): 吸血鬼 ---
 #!define EVT_MECH_18_DURATION 45
-#!define EVT_MECH_18_WEIGHT 0.6
+#!define EVT_MECH_18_WEIGHT 0.4
 #!define EVT_MECH_18_DRAIN_FLAT 10
 #!define EVT_MECH_18_DRAIN_MAXHP_FACTOR 0.02
 #!define EVT_MECH_18_INTERVAL 1
@@ -932,7 +932,7 @@ enum GravityAnomalyRoll:
 
 # --- ID 20 (Mech/Special): 赌徒：孤注一掷 ---
 #!define EVT_MECH_20_DURATION 15
-#!define EVT_MECH_20_WEIGHT 1
+#!define EVT_MECH_20_WEIGHT 0.9
 #!define EVT_MECH_20_WIN_RATE 50
 # 获胜即时治疗 (各接收者最大生命值比例)
 #!define EVT_MECH_20_HEAL_MAXHP_FACTOR 1
