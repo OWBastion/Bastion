@@ -101,3 +101,8 @@ def resolveChaosGatewayEvent():
         logToInspector("[混沌] {0} 无可用结果事件，使用全部兼容事件".format(eventName[eventPlayer.attributeIndex]))
     rejecSampling()
     smallMessage(eventPlayer, STR_MSG_CHAOS_REVEAL.format(abilityIconString(Hero.SOMBRA, Button.ULTIMATE), eventName[eventPlayer.eventCandidateIndex]))
+    if eventPlayer.attributeIndex == EventId.CHAOS_RARE:
+        if eventCatalogType[eventPlayer.eventCandidateIndex] == EventType.DEBUFF:
+            eventPlayer.dlcTimeChallenge[0] = 0
+        else:
+            eventPlayer.dlcTimeChallenge[0] += 1
