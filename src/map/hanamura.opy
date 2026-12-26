@@ -46,8 +46,20 @@ macro platformMapRevision_HANAMURA_CLASSIC():
 
 
 rule "map - 花村":
-    @Condition __currentMap___ == Map.HANAMURA or __currentMap___ == 1848 or __currentMap___ == Map.HANAMURA_WINTER
+    @Condition __currentMap___ == Map.HANAMURA
 
+    if classicMapVariant == CLASSIC_MAP_VARIANT_HANAMURA:
+        platformMapRevision_HANAMURA_CLASSIC()
+    else:
+        platformMapRevision_HANAMURA_DEFAULT()
+    mapPositionPool = []
+    __currentMapClassicText___ = "ミ櫻花落亽噯成殤"
+
+
+rule "map - 圣诞节花村":
+    @Condition __currentMap___ == Map.HANAMURA_WINTER or __currentMap___ == 1848
+
+    # 限定版本入口：点位就绪前暂沿用花村默认/经典路线
     if classicMapVariant == CLASSIC_MAP_VARIANT_HANAMURA:
         platformMapRevision_HANAMURA_CLASSIC()
     else:
