@@ -22,4 +22,5 @@ def initPlayerEventState():
     eventPlayer.eventCompatibleBasePool = null
     eventPlayer.playerOnceEventState = DEFAULT_PLAYER_ONCE_EVENT_STATE.slice(0, PLAYER_ONCE_EVENT_SLOT_COUNT)
     eventPlayer.heart_steel = DEFAULT_HEART_STEEL_DATA.slice(0, HeartSteelData.COUNT)
+    eventPlayer.dlcTimeChallenge = [0, 0, 0, 0]
     eventPlayer.sizeHealth = 1

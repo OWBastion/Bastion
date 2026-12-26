@@ -3,27 +3,18 @@
 #Only remove the following directive if the gamemode does not use tricks such as A+0, A*0, "am" == "**", etc which would otherwise be optimized out.
 #!optimizeStrict
 
-
-rule "Init Achievement Data":
-    waitUntil(len(titleText) > 0, Math.INFINITY)
-    challengeTitleIds = [
-        39, # 赌神 在「赌徒：21点」中以 21 点赢得赌局，累计 7 次
-    ]
-
-    if classicMapVariant != CLASSIC_MAP_VARIANT_OFF:
-        challengeTitleIds = []
-
-
-# 2026-12-24：挑战 72「祸不单行」、73「闲庭信步」、74「To Be NO.1」随 26.1225.1 停止挑战，移除局内解锁与专属计数；
-# 挑战 68「我大受震撼」此前已随先知退役。已获得的称号不受影响（titleCn 索引与称号文本保持不变）。
-# dlcTimeChallenge 槽位保持原下标（3=赌神）；槽 0、1、2 保留不再使用。
-# 赌神：「赌徒：21点」以 21 点获胜累计达标即解锁，计数 dlcTimeChallenge[3] 由 21点 settle 累加。
-rule "[VishkarEvent]: Challenge 39 Track (GOD_GAMBLER)":
+# 2026-12-26：赌神（39）已不在平台进行中成就列表，移除局内解锁与 21 点计数；68/72/73/74 此前已退役。
+# 已获得的称号不受影响（titleCn 索引与称号文本保持不变）。
+# 当前挑战 75「不能放弃质变的理由」（TITLE_623EE4828BF7405C9B5897227F4C83F0，平台登记 26.1225.1，有效期至 2027-01-31）：
+# 地狱难度单局内「混沌：质变」连续随机到增益/机制事件满 EVT_CHAOS_TRANSMUTE_CHALLENGE_STREAK 次解锁，随到减益重新计数。
+# dlcTimeChallenge 复用固定槽位 0（不新增 playervar）；重置进度（resetPlayerProgressState）与进场初始化（initPlayerEventState）清零。
+rule "[VishkarEvent]: Challenge 75 Track (TRANSMUTE_BUFF_MECH_STREAK)":
     @Event eachPlayer
     @Team 1
+    @Condition difficulty == 5
+    @Condition classicMapVariant == CLASSIC_MAP_VARIANT_OFF
     @Condition hashTag
-    @Condition len(challengeTitleIds) != 0
-    @Condition eventPlayer.dlcTimeChallenge[3] >= EVT_MECH_29_CHALLENGE_WINS
-    @Condition 39 not in eventPlayer.earnedAchievements
+    @Condition 75 not in eventPlayer.earnedAchievements
+    @Condition eventPlayer.dlcTimeChallenge[0] >= EVT_CHAOS_TRANSMUTE_CHALLENGE_STREAK
 
-    eventPlayer.unlockAchievement(39)
+    eventPlayer.unlockAchievement(75)
