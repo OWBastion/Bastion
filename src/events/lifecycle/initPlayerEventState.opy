@@ -15,7 +15,6 @@ def initPlayerEventState():
     eventPlayer.eventAssigning = false
     eventPlayer.eventPickPending = 0
     eventPlayer.eventOffer = []
-    eventPlayer.eventOfferDesc = []
     # -1 哨兵：Workshop 中 0 与 null 比较相等，EventType.BUFF=0 必须用 -1 表示未抽取分类
     eventPlayer.eventPickCategory = -1
     eventPlayer.eventOfferChaos = -1
