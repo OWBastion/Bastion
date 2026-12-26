@@ -22,6 +22,7 @@ def resetPlayerEventState():
     eventPlayer.eventNextIndex = -1
     eventPlayer.eventAssigning = false
     eventPlayer.eventOffer = []
+    eventPlayer.eventOfferDesc = []
     eventPlayer.eventPickCategory = -1
     eventPlayer.eventOfferChaos = -1
     eventPlayer.eventCount = [0, 0, 0]

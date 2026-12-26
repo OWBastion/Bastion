@@ -141,6 +141,17 @@ playervar eventAssigning
 # 自选事件：待用选择次数 / 当前候选（EventId 数组，空 = 无候选）/ 确认瞬间暂存的候选下标 / 本次先掷出的分类（-1 = 未掷，0==null 故用 -1 哨兵）
 playervar eventPickPending
 playervar eventOffer
+# 候选卡片描述（与 eventOffer 同序同生命周期；世界文本不支持自动换行，发牌时预排版为多行字符串）
+playervar eventOfferDesc
+# 卡片描述折行 scratch（仅 wrapPickCardDesc 扫描期间使用，按玩家隔离以兼容扫描中的让帧）
+playervar eventPickWrapSource
+playervar eventPickWrapOutput
+playervar eventPickWrapLine
+playervar eventPickWrapToken
+playervar eventPickWrapIndex
+playervar eventPickWrapLineWidth
+playervar eventPickWrapChar
+playervar eventPickWrapCharWidth
 playervar eventPickIndex
 playervar eventPickCategory
 playervar eventEndTime

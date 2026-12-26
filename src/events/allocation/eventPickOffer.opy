@@ -3,6 +3,9 @@
 #Only remove the following directive if the gamemode does not use tricks such as A+0, A*0, "am" == "**", etc which would otherwise be optimized out.
 #!optimizeStrict
 
+subroutine wrapPickCardDesc
+subroutine flushPickWrapWord
+
 # 自选事件：上一事件结束（或首次满足资格）后等待 EVT_PICK_INTERVAL_MIN~MAX 秒获得一次选择机会
 # （eventPickPending，至多 1 次，不累积；未消耗前不开始下一次计时）。
 # 有空闲待选机会时先按 EVT_PICK_CATEGORY_WEIGHT_* 权重掷出分类，再在该分类内从统一候选池发
@@ -19,10 +22,82 @@
 #!define EVENT_PICK_CARD_KEY(i) (inputBindingString(Button.RELOAD) if (i) == 0 else inputBindingString(Button.PRIMARY_FIRE) if (i) == 1 else inputBindingString(Button.SECONDARY_FIRE))
 #!define EVENT_PICK_CARD_HELD(i) ((localPlayer.isHoldingButton(Button.RELOAD) if (i) == 0 else localPlayer.isHoldingButton(Button.PRIMARY_FIRE) if (i) == 1 else localPlayer.isHoldingButton(Button.SECONDARY_FIRE)) and localPlayer.isHoldingButton(Button.INTERACT))
 #!define EVENT_PICK_CARD_NAME(i) (("▶ 【{0}】 ◀".format(eventName[localPlayer.eventOffer[i]]) if EVENT_PICK_CARD_HELD(i) else "【{0}】".format(eventName[localPlayer.eventOffer[i]])) if len(localPlayer.eventOffer) > (i) else "")
-#!define EVENT_PICK_CARD_DESC(i) ("{0} · {1}".format(EVENT_PICK_CARD_KEY(i), eventDesc[localPlayer.eventOffer[i]]) if len(localPlayer.eventOffer) > (i) else "")
+#!define EVENT_PICK_CARD_DESC(i) (localPlayer.eventOfferDesc[i] if len(localPlayer.eventOfferDesc) > (i) else "")
+# 世界文本不自动换行，长描述会盖住相邻卡片；发牌时按窄字符宽度折行（半角 1、其余 2），
+# 每行约 14 个汉字 / 28 个半角字符，英文数字词整体保留，避免单词从中间断开。
+#!define EVENT_PICK_DESC_LINE_WIDTH 28
+# 单张描述按事件文本长度设置有界扫描上限，保证折行循环有静态上界
+#!define EVENT_PICK_DESC_MAX_CHARS 512
+#!define EVENT_PICK_DESC_NARROW_CHARS " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%+-.:;,_()[]·×"
+#!define EVENT_PICK_DESC_WORD_CHARS "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%+-._"
+#!define EVENT_PICK_DESC_CLOSING_PUNCT "，。；、：）》】！？,.;:!?)"
 #!define EVENT_PICK_CATEGORY_LABEL(category) (STR_HUD_EVENT_PICK_CAT_BUFF if (category) == EventType.BUFF else STR_HUD_EVENT_PICK_CAT_DEBUFF if (category) == EventType.DEBUFF else STR_HUD_EVENT_PICK_CAT_MECH if (category) == EventType.MECH else "")
 # 生成过程中任一状态变化（死亡/重置/进入事件/菜单或结算卡打开/分类被清）都中止本次发牌并清理现场。
 #!define EVENT_PICK_BUILD_INVALID any([eventPlayer.isAlive() != true, eventPlayer.eventId != -1, eventPlayer.eventNextIndex != -1, eventPlayer.eventPickPending <= 0, eventPlayer.eventCompatibleBasePool == null, eventPlayer.menu != 0, eventPlayer.settlementCardEnd != null, eventPlayer.eventAssigning != true])
+
+
+def flushPickWrapWord():
+    @Name "[VishkarEvent]: flush pick wrap word"
+
+    if len(eventPlayer.eventPickWrapToken) <= 0:
+        return
+    if eventPlayer.eventPickWrapLineWidth > 0 and eventPlayer.eventPickWrapLineWidth + len(eventPlayer.eventPickWrapToken) > EVENT_PICK_DESC_LINE_WIDTH:
+        eventPlayer.eventPickWrapOutput = "{0}{1}\n".format(eventPlayer.eventPickWrapOutput, eventPlayer.eventPickWrapLine)
+        eventPlayer.eventPickWrapLine = ""
+        eventPlayer.eventPickWrapLineWidth = 0
+    eventPlayer.eventPickWrapLine = "{0}{1}".format(eventPlayer.eventPickWrapLine, eventPlayer.eventPickWrapToken)
+    # 词内字符都是半角窄字符，宽度等于字符数
+    eventPlayer.eventPickWrapLineWidth += len(eventPlayer.eventPickWrapToken)
+    eventPlayer.eventPickWrapToken = ""
+
+
+# 把当前候选卡片（eventOffer 末项）的描述折成多行并写入 eventOfferDesc 同下标处。
+# 扫描按每 32 字符让一次帧（按玩家隔离的 scratch），调用方在返回后复查 EVENT_PICK_BUILD_INVALID。
+def wrapPickCardDesc():
+    @Name "[VishkarEvent]: wrap pick card description"
+
+    eventPlayer.eventPickWrapSource = eventDesc[eventPlayer.eventOffer[len(eventPlayer.eventOffer) - 1]]
+    eventPlayer.eventPickWrapIndex = 0
+    eventPlayer.eventPickWrapLine = ""
+    eventPlayer.eventPickWrapLineWidth = 0
+    eventPlayer.eventPickWrapToken = ""
+    eventPlayer.eventPickWrapOutput = ""
+    while eventPlayer.eventPickWrapIndex < EVENT_PICK_DESC_MAX_CHARS:
+        if eventPlayer.eventPickWrapIndex >= len(eventPlayer.eventPickWrapSource):
+            break
+        if eventPlayer.eventPickWrapIndex % 32 == 0:
+            wait(getAverageServerLoad() * 0.00032)
+        eventPlayer.eventPickWrapChar = eventPlayer.eventPickWrapSource.substring(eventPlayer.eventPickWrapIndex, 1)
+        eventPlayer.eventPickWrapCharWidth = 1 if strContains(EVENT_PICK_DESC_NARROW_CHARS, eventPlayer.eventPickWrapChar) else 2
+        eventPlayer.eventPickWrapIndex += 1
+        if eventPlayer.eventPickWrapChar == "\n":
+            flushPickWrapWord()
+            eventPlayer.eventPickWrapOutput = "{0}{1}\n".format(eventPlayer.eventPickWrapOutput, eventPlayer.eventPickWrapLine)
+            eventPlayer.eventPickWrapLine = ""
+            eventPlayer.eventPickWrapLineWidth = 0
+        elif strContains(EVENT_PICK_DESC_WORD_CHARS, eventPlayer.eventPickWrapChar):
+            eventPlayer.eventPickWrapToken = "{0}{1}".format(eventPlayer.eventPickWrapToken, eventPlayer.eventPickWrapChar)
+        else:
+            flushPickWrapWord()
+            if eventPlayer.eventPickWrapChar == " ":
+                if eventPlayer.eventPickWrapLineWidth + eventPlayer.eventPickWrapCharWidth > EVENT_PICK_DESC_LINE_WIDTH:
+                    if eventPlayer.eventPickWrapLineWidth > 0:
+                        eventPlayer.eventPickWrapOutput = "{0}{1}\n".format(eventPlayer.eventPickWrapOutput, eventPlayer.eventPickWrapLine)
+                        eventPlayer.eventPickWrapLine = ""
+                        eventPlayer.eventPickWrapLineWidth = 0
+                elif eventPlayer.eventPickWrapLineWidth > 0:
+                    eventPlayer.eventPickWrapLine = "{0}{1}".format(eventPlayer.eventPickWrapLine, eventPlayer.eventPickWrapChar)
+                    eventPlayer.eventPickWrapLineWidth += eventPlayer.eventPickWrapCharWidth
+            else:
+                if eventPlayer.eventPickWrapLineWidth > 0 and eventPlayer.eventPickWrapLineWidth + eventPlayer.eventPickWrapCharWidth > EVENT_PICK_DESC_LINE_WIDTH and not strContains(EVENT_PICK_DESC_CLOSING_PUNCT, eventPlayer.eventPickWrapChar):
+                    eventPlayer.eventPickWrapOutput = "{0}{1}\n".format(eventPlayer.eventPickWrapOutput, eventPlayer.eventPickWrapLine)
+                    eventPlayer.eventPickWrapLine = ""
+                    eventPlayer.eventPickWrapLineWidth = 0
+                eventPlayer.eventPickWrapLine = "{0}{1}".format(eventPlayer.eventPickWrapLine, eventPlayer.eventPickWrapChar)
+                eventPlayer.eventPickWrapLineWidth += eventPlayer.eventPickWrapCharWidth
+    flushPickWrapWord()
+    eventPlayer.eventPickWrapOutput = "{0}{1}".format(eventPlayer.eventPickWrapOutput, eventPlayer.eventPickWrapLine)
+    eventPlayer.eventOfferDesc.append("{0}\n{1}".format(EVENT_PICK_CARD_KEY(len(eventPlayer.eventOffer) - 1), eventPlayer.eventPickWrapOutput))
 
 
 # 抽取机会计时：只在无当前事件、无已承诺事件、无待选机会、无候选时运行；死亡不重置计时。
@@ -100,9 +175,15 @@ rule "[VishkarEvent]: build event offer":
         if EVENT_PICK_BUILD_INVALID:
             goto lbl_pick_build_abort
         eventPlayer.eventOffer.append(eventPlayer.eventCandidateIndex)
+        wrapPickCardDesc()
+        if EVENT_PICK_BUILD_INVALID:
+            goto lbl_pick_build_abort
         eventPlayer.eventTempIndex.remove(eventPlayer.eventCandidateIndex)
     if eventPlayer.eventOfferChaos != -1 and len(eventPlayer.eventOffer) == EVT_PICK_OFFER_COUNT - 1:
         eventPlayer.eventOffer.append(eventPlayer.eventOfferChaos)
+        wrapPickCardDesc()
+        if EVENT_PICK_BUILD_INVALID:
+            goto lbl_pick_build_abort
     eventPlayer.eventAssigning = false
     eventPlayer.eventCandidateIndex = -1
     eventPlayer.eventTempIndex = []
@@ -111,6 +192,7 @@ rule "[VishkarEvent]: build event offer":
 
     lbl_pick_build_abort:
     eventPlayer.eventOffer = []
+    eventPlayer.eventOfferDesc = []
     eventPlayer.eventPickCategory = -1
     eventPlayer.eventOfferChaos = -1
     eventPlayer.eventAssigning = false
@@ -141,12 +223,14 @@ rule "[VishkarEvent]: confirm event pick":
         smallMessage(eventPlayer, STR_MSG_EVENT_PICK_TAKEN.format(iconString(Icon.WARNING)))
         # 被队友先选走：丢弃本套候选与已掷分类，由生成规则按最新占用重发，选择次数保留。
         eventPlayer.eventOffer = []
+        eventPlayer.eventOfferDesc = []
         eventPlayer.eventPickCategory = -1
         eventPlayer.eventOfferChaos = -1
         waitUntil(not eventPlayer.isHoldingButton(Button.INTERACT) or not any([eventPlayer.isHoldingButton(Button.PRIMARY_FIRE), eventPlayer.isHoldingButton(Button.SECONDARY_FIRE), eventPlayer.isHoldingButton(Button.RELOAD)]), 10)
         return
     eventPlayer.eventNextIndex = eventPlayer.eventOffer[eventPlayer.eventPickIndex]
     eventPlayer.eventOffer = []
+    eventPlayer.eventOfferDesc = []
     eventPlayer.eventPickCategory = -1
     eventPlayer.eventOfferChaos = -1
     eventPlayer.eventPickPending--
