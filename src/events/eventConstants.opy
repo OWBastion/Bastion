@@ -32,7 +32,6 @@
 # 混沌结果池稀有度分档（平台权重口径）：<=0.4 SSR；>0.4 且 <=0.8 SR；>0.8 普通（R+N）
 #!define EVT_CHAOS_RARITY_SSR_MAX 0.4
 #!define EVT_CHAOS_RARITY_SR_MAX 0.8
-# 成就「不能放弃质变的理由」：地狱难度单局内「混沌：质变」连续随机到增益/机制事件次数门槛
 #!define EVT_CHAOS_TRANSMUTE_CHALLENGE_STREAK 5
 
 # 禁疗阈值：治疗修正字段（mod_heal_event / heal_recv）不高于此值时视为禁疗，禁疗优先于任何正治疗强度

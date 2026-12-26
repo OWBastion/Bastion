@@ -35,7 +35,6 @@ def resetPlayerProgressState():
     eventPlayer.mod_heal_perma = 0
     eventPlayer.bulwarkCount = 0
     eventPlayer.heart_steel = DEFAULT_HEART_STEEL_DATA.slice(0, HeartSteelData.COUNT)
-    # dlcTimeChallenge: [0: 混沌：质变连续随机到增益/机制次数, 1..3: 保留]
     eventPlayer.dlcTimeChallenge = [0, 0, 0, 0]
     eventPlayer.playerOnceEventState = DEFAULT_PLAYER_ONCE_EVENT_STATE.slice(0, PLAYER_ONCE_EVENT_SLOT_COUNT)
     PROFILE_RESET_ACHIEVEMENT_STATE()

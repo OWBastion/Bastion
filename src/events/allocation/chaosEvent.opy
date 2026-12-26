@@ -101,8 +101,6 @@ def resolveChaosGatewayEvent():
         logToInspector("[混沌] {0} 无可用结果事件，使用全部兼容事件".format(eventName[eventPlayer.attributeIndex]))
     rejecSampling()
     smallMessage(eventPlayer, STR_MSG_CHAOS_REVEAL.format(abilityIconString(Hero.SOMBRA, Button.ULTIMATE), eventName[eventPlayer.eventCandidateIndex]))
-    # 成就 75「不能放弃质变的理由」：attributeIndex 为本次消耗的混沌牌，eventCandidateIndex 为兑现后的真实事件；
-    # 仅「混沌：质变」随到减益清零，其他类型累加连续次数。解锁判定见 player/achievement.opy。
     if eventPlayer.attributeIndex == EventId.CHAOS_RARE:
         if eventCatalogType[eventPlayer.eventCandidateIndex] == EventType.DEBUFF:
             eventPlayer.dlcTimeChallenge[0] = 0
