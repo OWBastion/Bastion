@@ -19,7 +19,7 @@
 #!define EVENT_PICK_CARD_KEY(i) (inputBindingString(Button.RELOAD) if (i) == 0 else inputBindingString(Button.PRIMARY_FIRE) if (i) == 1 else inputBindingString(Button.SECONDARY_FIRE))
 #!define EVENT_PICK_CARD_HELD(i) ((localPlayer.isHoldingButton(Button.RELOAD) if (i) == 0 else localPlayer.isHoldingButton(Button.PRIMARY_FIRE) if (i) == 1 else localPlayer.isHoldingButton(Button.SECONDARY_FIRE)) and localPlayer.isHoldingButton(Button.INTERACT))
 #!define EVENT_PICK_CARD_NAME(i) (("▶ 【{0}】 ◀".format(eventName[localPlayer.eventOffer[i]]) if EVENT_PICK_CARD_HELD(i) else "【{0}】".format(eventName[localPlayer.eventOffer[i]])) if len(localPlayer.eventOffer) > (i) else "")
-#!define EVENT_PICK_CARD_DESC(i) ("{0} · {1}".format(EVENT_PICK_CARD_KEY(i), eventDesc[localPlayer.eventOffer[i]]) if len(localPlayer.eventOffer) > (i) else "")
+#!define EVENT_PICK_CARD_DESC(i) ("{0} · {1}".format(EVENT_PICK_CARD_KEY(i), eventDesc[localPlayer.eventOffer[i]].replace("，", "\n")) if len(localPlayer.eventOffer) > (i) else "")
 #!define EVENT_PICK_CATEGORY_LABEL(category) (STR_HUD_EVENT_PICK_CAT_BUFF if (category) == EventType.BUFF else STR_HUD_EVENT_PICK_CAT_DEBUFF if (category) == EventType.DEBUFF else STR_HUD_EVENT_PICK_CAT_MECH if (category) == EventType.MECH else "")
 # 生成过程中任一状态变化（死亡/重置/进入事件/菜单或结算卡打开/分类被清）都中止本次发牌并清理现场。
 #!define EVENT_PICK_BUILD_INVALID any([eventPlayer.isAlive() != true, eventPlayer.eventId != -1, eventPlayer.eventNextIndex != -1, eventPlayer.eventPickPending <= 0, eventPlayer.eventCompatibleBasePool == null, eventPlayer.menu != 0, eventPlayer.settlementCardEnd != null, eventPlayer.eventAssigning != true])
