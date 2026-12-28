@@ -149,12 +149,12 @@ enum MapTITLEKey:
 
 # 暴雪世界
 #!define DATA_BLIZZARD_WORLD [ \
-   playerNameToIndexDelimited(["吾携秋水揽星河", "卖核弹的小女孩"], "-"), \
-   playerNameToIndexDelimited(["吾携秋水揽星河", "卖核弹的小女孩"], "-"), \
-   playerNameToIndexDelimited(["吾携秋水揽星河", "卖核弹的小女孩"], "-"), \
+   playerNameToIndexDelimited(["好男人从不过夜", "吾携秋水揽星河", "卖核弹的小女孩", "初一"], "-"), \
+   playerNameToIndexDelimited(["好男人从不过夜", "吾携秋水揽星河", "卖核弹的小女孩", "初一"], "-"), \
+   playerNameToIndexDelimited(["好男人从不过夜", "吾携秋水揽星河", "卖核弹的小女孩", "初一"], "-"), \
    []\
 ]
-#!define DATA_BLIZZARD_WORLD_PACKED "7-6|7-6|7-6|"
+#!define DATA_BLIZZARD_WORLD_PACKED "17-7-6-5|17-7-6-5|17-7-6-5|"
 
 # 釜山
 #!define DATA_BUSAN [ \
