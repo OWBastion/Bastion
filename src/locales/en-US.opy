@@ -208,13 +208,13 @@
 #!define STR_EVT_MECH_22_TITLE "Cheat: Backroom Deal"
 #!define STR_EVT_MECH_22_DESC "Hold {0} to permanently lose {1} Heartsteel stacks (about {2}% max HP). Your next event is guaranteed to be a Mech."
 #!define STR_EVT_MECH_23_TITLE "Mirror Inversion"
-#!define STR_EVT_MECH_23_DESC "Hold {0} to permanently invert your current permanent stats: damage reduction / movement speed / healing power / Heartsteel."
+#!define STR_EVT_MECH_23_DESC "Hold {0} to permanently invert your current permanent stats:\ndamage reduction / movement speed / healing power / Heartsteel."
 #!define STR_EVT_MECH_24_TITLE "Gambler: Winner Takes All"
 #!define STR_EVT_MECH_24_DESC "Hold {0} to spend {1}% of your Heartsteel stacks. {2}% chance to empty the jackpot and claim all Heartsteel inside."
 #!define STR_EVT_MECH_25_TITLE "Prophet"
 #!define STR_EVT_MECH_25_DESC "For the duration, you can see every valid player's next event, — but not your own."
 #!define STR_EVT_MECH_28_TITLE "Shapeshifter"
-#!define STR_EVT_MECH_28_DESC "Hold {0}: choose a form that lasts until you change it again or the event ends. - Giant: size x {1}, +{2}% bonus HP, {3}% damage reduction, - Mini: size x {4}, max HP -{5}%, {6}% movement speed"
+#!define STR_EVT_MECH_28_DESC "Hold {0}: choose a form that lasts until you change it again or the event ends.\n- Giant: size x {1}, +{2}% bonus HP, {3}% damage reduction\n- Mini: size x {4}, max HP -{5}%, {6}% movement speed"
 
 
 # Event Categories
@@ -542,19 +542,19 @@
 # Attribute stack & Chaos (Pack 6)
 # ------------------------------------------------
 #!define STR_EVT_BUFF_41_TITLE "Attribute Stack: Gain"
-#!define STR_EVT_BUFF_41_DESC "Permanently gain a random attribute: Heartsteel +{0} stacks / Speed +{1}% / Healing +{2}% / Damage reduction +{3}%"
+#!define STR_EVT_BUFF_41_DESC "Permanently gain a random attribute: Heartsteel +{0} stacks\nSpeed +{1}%\nHealing +{2}%\nDamage reduction +{3}%"
 #!define STR_EVT_DEBUFF_27_TITLE "Attribute Stack: Loss"
-#!define STR_EVT_DEBUFF_27_DESC "Permanently lose a random attribute: Heartsteel -{0} stacks / Speed -{1}% / Healing -{2}% / Damage reduction -{3}%"
+#!define STR_EVT_DEBUFF_27_DESC "Permanently lose a random attribute: Heartsteel -{0} stacks\nSpeed -{1}%\nHealing -{2}%\nDamage reduction -{3}%"
 #!define STR_EVT_MECH_30_TITLE "Chaos: Common"
-#!define STR_EVT_MECH_30_DESC "A chaos card that may appear in event picks: immediately triggers a random Common event"
+#!define STR_EVT_MECH_30_DESC "A chaos card that may appear in event picks:\nimmediately triggers a random Common event"
 #!define STR_EVT_MECH_31_TITLE "Chaos: Transmute"
-#!define STR_EVT_MECH_31_DESC "A chaos card that may appear in event picks: immediately triggers a random Rare event"
+#!define STR_EVT_MECH_31_DESC "A chaos card that may appear in event picks:\nimmediately triggers a random Rare event"
 #!define STR_EVT_MECH_32_TITLE "Chaos: Golden Legend"
-#!define STR_EVT_MECH_32_DESC "A chaos card that may appear in event picks: immediately triggers a random Legendary (SSR) event"
+#!define STR_EVT_MECH_32_DESC "A chaos card that may appear in event picks:\nimmediately triggers a random Legendary (SSR) event"
 #!define STR_EVT_MECH_33_TITLE "Pandora's Box"
-#!define STR_EVT_MECH_33_DESC "Randomly changes your permanent attributes: Heartsteel, damage reduction, speed, and healing (converted to points and redistributed, total conserved)"
+#!define STR_EVT_MECH_33_DESC "Randomly changes your permanent attributes:\nHeartsteel, damage reduction, speed, and healing\n(converted to points and redistributed, total conserved)"
 #!define STR_EVT_MECH_34_TITLE "Attribute Stack: Mechanism"
-#!define STR_EVT_MECH_34_DESC "Randomly chooses two different permanent attributes: one increases and one decreases (Heartsteel ±{0} stacks / Speed ±{1}% / Healing ±{2}% / Damage reduction ±{3}%)"
+#!define STR_EVT_MECH_34_DESC "Randomly chooses two different permanent attributes:\none increases, one decreases (Heartsteel ±{0} stacks\nSpeed ±{1}%\nHealing ±{2}%\nDamage reduction ±{3}%)"
 
 # Chaos reveal / permanent attribute notices / Pandora's Box
 #!define STR_MSG_CHAOS_REVEAL "  {0}  Transmuted: {1}"
