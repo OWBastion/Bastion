@@ -14,10 +14,11 @@
 # 交互与 HUD 参照 PvZ 费斯卡科技选牌：候选卡片放在视线上，按住互动键再按选项键确认。
 
 # 三张卡片在同一视线距离上横排，跟 pvz 选牌一致：横向 1.7 / 纵向 0.4 与 -0.15 的偏移量固定。
+# x 沿 Vector.LEFT，正值在视觉左侧；下标 0/1/2 对应视觉左/中/右。
 #!define EVENT_PICK_CARD_POSITION(x, y) (localPlayer.getEyePosition() + 30 * ((x) * worldVector(Vector.LEFT, localPlayer, Transform.ROTATION) + (y) * directionFromAngles(localPlayer.getHorizontalFacingAngle(), localPlayer.getVerticalFacingAngle() - 90) + 3 * localPlayer.getFacingDirection()))
-# 三张卡片从左到右：换弹 / 左键（主要攻击）/ 右键（辅助攻击）
-#!define EVENT_PICK_CARD_KEY(i) (inputBindingString(Button.RELOAD) if (i) == 0 else inputBindingString(Button.PRIMARY_FIRE) if (i) == 1 else inputBindingString(Button.SECONDARY_FIRE))
-#!define EVENT_PICK_CARD_HELD(i) ((localPlayer.isHoldingButton(Button.RELOAD) if (i) == 0 else localPlayer.isHoldingButton(Button.PRIMARY_FIRE) if (i) == 1 else localPlayer.isHoldingButton(Button.SECONDARY_FIRE)) and localPlayer.isHoldingButton(Button.INTERACT))
+# 三张卡片从左到右：左键（主要攻击）/ 右键（辅助攻击）/ 换弹
+#!define EVENT_PICK_CARD_KEY(i) (inputBindingString(Button.PRIMARY_FIRE) if (i) == 0 else inputBindingString(Button.SECONDARY_FIRE) if (i) == 1 else inputBindingString(Button.RELOAD))
+#!define EVENT_PICK_CARD_HELD(i) ((localPlayer.isHoldingButton(Button.PRIMARY_FIRE) if (i) == 0 else localPlayer.isHoldingButton(Button.SECONDARY_FIRE) if (i) == 1 else localPlayer.isHoldingButton(Button.RELOAD)) and localPlayer.isHoldingButton(Button.INTERACT))
 #!define EVENT_PICK_CARD_NAME(i) (("▶ 【{0}】 ◀".format(eventName[localPlayer.eventOffer[i]]) if EVENT_PICK_CARD_HELD(i) else "【{0}】".format(eventName[localPlayer.eventOffer[i]])) if len(localPlayer.eventOffer) > (i) else "")
 #!define EVENT_PICK_CARD_DESC(i) ("{0} · {1}".format(EVENT_PICK_CARD_KEY(i), eventDesc[localPlayer.eventOffer[i]].replace("，", "\n")) if len(localPlayer.eventOffer) > (i) else "")
 #!define EVENT_PICK_CATEGORY_LABEL(category) (STR_HUD_EVENT_PICK_CAT_BUFF if (category) == EventType.BUFF else STR_HUD_EVENT_PICK_CAT_DEBUFF if (category) == EventType.DEBUFF else STR_HUD_EVENT_PICK_CAT_MECH if (category) == EventType.MECH else "")
@@ -88,10 +89,11 @@ rule "[VishkarEvent]: build event offer":
             eventPlayer.eventPickCategory = EventType.MECH
     # 候选限定在掷出的分类内；剩余的加权拒绝采样只在该分类的候选里取，保证互不重复。
     eventPlayer.eventTempIndex = eventPlayer.eventTempIndex.filter(lambda candidateIndex: eventCatalogType[candidateIndex] == eventPlayer.eventPickCategory)
-    # 混沌叠加：独立掷一次是否出现混沌牌；出现时少发 1 张普通候选，最后追加混沌牌（放在第 3 张，右键）。
+    # 混沌叠加：独立掷一次是否出现混沌牌；出现时先发混沌牌（第 1 张，左键），再发 2 张同分类普通候选。
     rollChaosOffer()
-    eventPlayer.eventPickIndex = EVT_PICK_OFFER_COUNT - 1 if eventPlayer.eventOfferChaos != -1 else EVT_PICK_OFFER_COUNT
-    while len(eventPlayer.eventOffer) < eventPlayer.eventPickIndex and len(eventPlayer.eventTempIndex) > 0:
+    if eventPlayer.eventOfferChaos != -1:
+        eventPlayer.eventOffer.append(eventPlayer.eventOfferChaos)
+    while len(eventPlayer.eventOffer) < EVT_PICK_OFFER_COUNT and len(eventPlayer.eventTempIndex) > 0:
         wait(getAverageServerLoad() * 0.00032)
         # 重置会清空 tempIndex 并把 eventAssigning 置 false；此时不得再调用随机抽取
         if eventPlayer.eventAssigning != true or len(eventPlayer.eventTempIndex) == 0:
@@ -101,8 +103,6 @@ rule "[VishkarEvent]: build event offer":
             goto lbl_pick_build_abort
         eventPlayer.eventOffer.append(eventPlayer.eventCandidateIndex)
         eventPlayer.eventTempIndex.remove(eventPlayer.eventCandidateIndex)
-    if eventPlayer.eventOfferChaos != -1 and len(eventPlayer.eventOffer) == EVT_PICK_OFFER_COUNT - 1:
-        eventPlayer.eventOffer.append(eventPlayer.eventOfferChaos)
     eventPlayer.eventAssigning = false
     eventPlayer.eventCandidateIndex = -1
     eventPlayer.eventTempIndex = []
@@ -133,7 +133,7 @@ rule "[VishkarEvent]: confirm event pick":
 
     # 按住互动键再按选项键确认；长按判定期间任一条件不成立即放弃，避免误触直接确认。
     wait(EVT_PICK_CONFIRM_HOLD_TIME, Wait.ABORT_WHEN_FALSE)
-    eventPlayer.eventPickIndex = 1 if eventPlayer.isHoldingButton(Button.PRIMARY_FIRE) else 2 if eventPlayer.isHoldingButton(Button.SECONDARY_FIRE) else 0
+    eventPlayer.eventPickIndex = 0 if eventPlayer.isHoldingButton(Button.PRIMARY_FIRE) else 1 if eventPlayer.isHoldingButton(Button.SECONDARY_FIRE) else 2
     if eventPlayer.eventPickIndex >= len(eventPlayer.eventOffer):
         return
     # 全队至多一名持有者的事件：生成时已排除被占用者，确认时必须按队友当前事件与已承诺事件再校验
@@ -179,11 +179,11 @@ rule "[VishkarEvent]: guard weapon input during pick":
 # 只在有候选、存活、未开菜单且不在结算卡时显示；卡片颜色按当前按住的选项键高亮，与确认键一一对应。
 rule "[VishkarEvent]: event pick offer HUD":
     hudSubheader(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, STR_HUD_EVENT_PICK_TITLE.format(EVENT_PICK_CATEGORY_LABEL(localPlayer.eventPickCategory), localPlayer.eventPickPending), HudPosition.TOP, 3, Color.YELLOW, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
-    hudText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, null, null, STR_HUD_EVENT_PICK_HINT.format(inputBindingString(Button.INTERACT), inputBindingString(Button.RELOAD), inputBindingString(Button.PRIMARY_FIRE), inputBindingString(Button.SECONDARY_FIRE)), HudPosition.TOP, 4, Color.WHITE, Color.WHITE, Color.WHITE, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
+    hudText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, null, null, STR_HUD_EVENT_PICK_HINT.format(inputBindingString(Button.INTERACT), inputBindingString(Button.PRIMARY_FIRE), inputBindingString(Button.SECONDARY_FIRE), inputBindingString(Button.RELOAD)), HudPosition.TOP, 4, Color.WHITE, Color.WHITE, Color.WHITE, HudReeval.VISIBILITY_AND_STRING, SpecVisibility.NEVER)
 
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_NAME(0), EVENT_PICK_CARD_POSITION(-1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_DESC(0), EVENT_PICK_CARD_POSITION(-1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_NAME(0), EVENT_PICK_CARD_POSITION(1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_DESC(0), EVENT_PICK_CARD_POSITION(1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(0) else Color.WHITE, SpecVisibility.NEVER)
     createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_NAME(1), EVENT_PICK_CARD_POSITION(0, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(1) else Color.WHITE, SpecVisibility.NEVER)
     createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_DESC(1), EVENT_PICK_CARD_POSITION(0, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(1) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_NAME(2), EVENT_PICK_CARD_POSITION(1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
-    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_DESC(2), EVENT_PICK_CARD_POSITION(1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_NAME(2), EVENT_PICK_CARD_POSITION(-1.7, 0.4), 2.2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
+    createInWorldText(localPlayer if len(localPlayer.eventOffer) > 0 and localPlayer.menu == 0 and localPlayer.isAlive() and localPlayer.settlementCardEnd == null else null, EVENT_PICK_CARD_DESC(2), EVENT_PICK_CARD_POSITION(-1.7, -0.15), 1.1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR, Color.YELLOW if EVENT_PICK_CARD_HELD(2) else Color.WHITE, SpecVisibility.NEVER)
