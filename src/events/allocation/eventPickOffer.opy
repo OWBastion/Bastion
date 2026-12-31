@@ -107,6 +107,7 @@ rule "[VishkarEvent]: build event offer":
     eventPlayer.eventCandidateIndex = -1
     eventPlayer.eventTempIndex = []
     eventPlayer.eventIsSelected = false
+    playEffect(eventPlayer, DynamicEffect.BUFF_IMPACT_SOUND, Color.WHITE, eventPlayer.getPosition(), 200)
     return
 
     lbl_pick_build_abort:
