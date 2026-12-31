@@ -45,8 +45,19 @@ macro platformMapRevision_HANAMURA_CLASSIC():
 # END AUTO-GENERATED PLATFORM MAP REVISION
 
 
+macro mapRevision_HANAMURA_WINTER_LIMITED():
+    __currentMapText___ = "花村"
+    bastionPosition = [vect(-19.464, 7.274, -84.814), vect(-10.357, 4.929, -38.145), vect(-1.12, 7, -91.927), vect(-6.925, 1.093, -38.207), vect(1.589, 4.088, -58.699), vect(40.888, 2, -34.794), vect(-9.204, 5.008, -34.8), vect(-5.582, 8.013, -11.464), vect(7.939, 12.039, 25.047), vect(27.989, 10.467, 6.444), vect(39.338, -0.079, -10.539), vect(12.511, 0, 9.659)]
+    resetPosition = vect(-30.1, 1, -102.57)
+    endPosition = vect(67.92, -1.57, -13.18)
+    thirdPersonPosition = vect(-34.36, 1, -98.33)
+    creditsPosition = vect(-45.96, 1, -118.1)
+    mapPositionPool = []
+    __currentMapClassicText___ = "ミ櫻花落亽噯成殤"
+
+
 rule "map - 花村":
-    @Condition __currentMap___ == Map.HANAMURA or __currentMap___ == 1848 or __currentMap___ == Map.HANAMURA_WINTER
+    @Condition __currentMap___ == Map.HANAMURA
 
     if classicMapVariant == CLASSIC_MAP_VARIANT_HANAMURA:
         platformMapRevision_HANAMURA_CLASSIC()
@@ -54,3 +65,9 @@ rule "map - 花村":
         platformMapRevision_HANAMURA_DEFAULT()
     mapPositionPool = []
     __currentMapClassicText___ = "ミ櫻花落亽噯成殤"
+
+
+rule "map - 圣诞节花村":
+    @Condition __currentMap___ == Map.HANAMURA_WINTER or __currentMap___ == 1848
+
+    mapRevision_HANAMURA_WINTER_LIMITED()
